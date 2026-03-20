@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VFS Global — Onboarding Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* VFS Brand Colours — minimalist palette */
+  --navy-deep:   #031B30;
+  --navy-mid:    #06345B;
+  --navy-dark:   #003259;
+  --navy-light:  #0A4B7C;
+  --orange:      #E86020;
+  --orange-light:#F07840;
+  --orange-pale: rgba(232,96,32,0.1);
+  --green:       #2D8A4E;
+  --green-pale:  rgba(45,138,78,0.1);
+  --border:      #E4E8EC;
+  --border-dark: #C8D0D8;
+  --bg:          #F5F7F9;
+  --bg-white:    #FFFFFF;
+  --text:        #031B30;
+  --text-mid:    #4A5C6A;
+  --text-light:  #8A9BAA;
+
+  /* Minimalist bar colour — ONE colour for all task bars */
+  --bar-color:   #1A3A5C;
+  --bar-done:    #2D8A4E;
+
+  --row-h: 108px;
+  --label-w: 50vw;
+  --day-w: 46px;
+  --days: 45;
+
+  /* Section palette — all VFS navy family + orange accent */
+  --s0:  #06345B;
+  --s1:  #0A4B7C;
+  --s2:  #0D5A94;
+  --s3:  #1166A0;
+  --s4:  #0F7A8C;
+  --s5:  #1A6B6B;
+  --s6:  #0E5C7A;
+  --s7:  #1A4E6B;
+  --s8:  #24536E;
+  --s9:  #2D6470;
+  --s10: #3A5F6E;
+  --s11: #1E5070;
+  --s12: #114060;
+  --s-biz: #E86020;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+/* ── HEADER ── */
+.app-header {
+  background: var(--navy-deep);
+  padding: 0 40px;
+  display: flex;
+  align-items: stretch;
+  height: 80px;
+  min-height: 80px;
+  flex-shrink: 0;
+  border-bottom: 3px solid var(--orange);
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(3,27,48,0.4);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 28px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  margin-right: 28px;
+}
+
+.vfs-logo {
+  width: 48px;
+  height: 48px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: white;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.header-title-wrap {}
+.header-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.header-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.meta-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.meta-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+}
+
+.header-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.prog-track {
+  width: 200px;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--orange-light));
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+.prog-pct {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--orange-light);
+  min-width: 44px;
+}
+
+/* ── GANTT WRAPPER ── */
+.gantt-outer {
+  flex: 1;
+  overflow: auto;          /* SINGLE scroll container — both directions */
+  padding: 24px 32px 60px;
+  min-height: 0;
+}
+
+.gantt {
+  min-width: calc(var(--label-w) + var(--day-w) * var(--days) + 48px);
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 1px 8px rgba(3,27,48,0.07), 0 4px 24px rgba(3,27,48,0.04);
+}
+
+.gantt {
+  /* Legacy — keep for compatibility, not used directly */
+  min-width: calc(var(--day-w) * var(--days) + 48px);
+  background: transparent;
+}
+
+/* ── GANTT HEADER ── */
+.gantt-head {
+  background: var(--navy-deep);
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+/* Sticky label columns — freeze horizontally as you scroll right */
+.gh-label,
+.sec-label,
+.item-label {
+  position: sticky !important;
+  left: 0 !important;
+  z-index: 20;
+}
+.gh-label { z-index: 31; background: var(--navy-deep); }
+.sec-label { z-index: 21; }
+.item-label { z-index: 11; background: var(--bg-white); }
+.item-row:hover .item-label, .item-row:nth-child(even):hover .item-label { background: #EEF2F6; }
+
+.gh-label {
+  width: var(--label-w);
+  min-width: var(--label-w);
+  padding: 0 16px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 6px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  background: var(--navy-deep);
+  box-shadow: 4px 0 8px rgba(3,27,48,0.15);
+}
+
+.gh-label span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+.gh-timeline { flex: 1; display: flex; flex-direction: column; }
+
+.gh-weeks { display: flex; }
+.gh-week {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+  color: white;
+}
+
+.gh-week:nth-child(1) { background: rgba(232,96,32,0.35); }
+.gh-week:nth-child(2) { background: rgba(10,75,124,0.5); }
+.gh-week:nth-child(3) { background: rgba(10,90,148,0.5); }
+.gh-week:nth-child(4) { background: rgba(26,107,107,0.4); }
+.gh-week:nth-child(5) { background: rgba(93,44,130,0.4); }
+.gh-week:nth-child(6) { background: rgba(180,100,20,0.4); }
+.gh-week:nth-child(7) { background: rgba(14,108,90,0.4); }
+.gh-week:nth-child(8) { background: rgba(50,80,140,0.4); }
+.gh-week:nth-child(9) { background: rgba(160,60,60,0.4); }
+
+.gh-days { display: flex; }
+.gh-day {
+  width: var(--day-w);
+  min-width: var(--day-w);
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.3);
+  border-right: 1px solid rgba(255,255,255,0.04);
+  flex-shrink: 0;
+}
+.gh-day.mon { color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.04); }
+
+/* ── ROWS ── */
+
+/* Section row */
+.sec-row {
+  display: flex;
+  height: var(--row-h);
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 3px solid var(--bg);  /* thick separator between sections */
+  transition: filter 0.1s;
+  position: relative;
+}
+.sec-row:hover { filter: brightness(1.08); }
+
+.sec-label {
+  width: var(--label-w);
+  min-width: var(--label-w);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 0;
+  /* No border-right — title bleeds over timeline */
+  overflow: visible;  /* Allow title to flow over timeline */
+}
+
+.sec-stripe {
+  width: 5px;
+  align-self: stretch;
+  flex-shrink: 0;
+  /* colour set inline per section */
+}
+
+.sec-toggle {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  width: 22px;
+  text-align: center;
+}
+.sec-row.open .sec-toggle { transform: rotate(0deg); }
+.sec-row.closed .sec-toggle { transform: rotate(-90deg); }
+
+.sec-icon { display: none; }
+
+.sec-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: white;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: visible;  /* Flow over timeline — no truncation */
+  position: relative;
+  z-index: 25;        /* Sit above the timeline content */
+}
+
+.sec-count {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+  padding: 2px 8px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.sec-timeline {
+  flex: 1;
+  position: relative;
+  overflow: hidden;          /* Clip annotation text to row bounds */
+  display: flex;
+  align-items: center;
+  background: var(--navy-deep);
+}
+
+/* Grid lines on timeline */
+.sec-timeline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg, transparent,
+    transparent calc(var(--day-w) * 5 - 1px),
+    rgba(255,255,255,0.1) calc(var(--day-w) * 5 - 1px),
+    rgba(255,255,255,0.1) calc(var(--day-w) * 5)
+  );
+  pointer-events: none;
+}
+
+.sec-bar {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  border-radius: 3px;
+  opacity: 0.35;
+  pointer-events: none;
+  background: rgba(255,255,255,0.3);
+}
+
+/* Item rows */
+.item-children { overflow: visible; }
+.item-children.closed { display: none; }
+
+.item-row {
+  display: flex;
+  height: var(--row-h);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+  background: var(--bg-white);
+}
+.item-row:nth-child(even) { background: #FAFBFC; }
+.item-row:nth-child(even) .item-label { background: #FAFBFC; }
+.item-row:hover, .item-row:nth-child(even):hover { background: #EEF2F6; }
+.item-row.done { opacity: 0.5; }
+.item-row.done .item-text { text-decoration: line-through; color: var(--text-light); }
+
+.item-label {
+  width: var(--label-w);
+  min-width: var(--label-w);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 0 24px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-white);
+  box-shadow: 4px 0 8px rgba(3,27,48,0.06);
+}
+
+.item-row:hover .item-label, .item-row:nth-child(even):hover .item-label { background: #EEF2F6; }
+.item-row.done .item-label { background: var(--bg-white); }
+
+.item-dot {
+  display: none;  /* Removed — colour minimalism */
+}
+
+.item-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  border: 2px solid var(--border-dark);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: transparent;
+  transition: all 0.15s;
+}
+.item-row.done .item-check { background: var(--green); border-color: var(--green); color: white; }
+
+.item-text {
+  font-size: 23px;
+  color: var(--text);
+  line-height: 1.4;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+}
+
+.item-note-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text-light);
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.item-note-btn:hover { background: var(--bg); border-color: var(--navy-mid); color: var(--navy-mid); }
+.item-note-btn.has-note { background: var(--orange-pale); border-color: var(--orange); color: var(--orange); }
+
+.item-timeline {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.item-timeline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg, transparent,
+    transparent calc(var(--day-w) - 1px),
+    var(--border) calc(var(--day-w) - 1px),
+    var(--border) var(--day-w)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Week separators */
+.item-timeline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg, transparent,
+    transparent calc(var(--day-w) * 5 - 1px),
+    var(--border-dark) calc(var(--day-w) * 5 - 1px),
+    var(--border-dark) calc(var(--day-w) * 5)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Gantt bar */
+.g-bar {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  border-radius: 3px;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  padding: 0 7px;
+  min-width: 16px;
+  z-index: 1;
+  transition: box-shadow 0.15s, top 0.1s, bottom 0.1s;
+  user-select: none;
+  overflow: hidden;
+}
+
+.g-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.g-bar:hover { box-shadow: 0 2px 10px rgba(3,27,48,0.25); top: 5px; bottom: 5px; }
+.g-bar.dragging { cursor: grabbing; box-shadow: 0 4px 20px rgba(3,27,48,0.3); z-index: 100; }
+
+
+.g-bar-resize {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: ew-resize;
+  background: rgba(0,0,0,0.15);
+  opacity: 0;
+  border-radius: 0 3px 3px 0;
+  transition: opacity 0.15s;
+}
+.g-bar:hover .g-bar-resize { opacity: 1; }
+
+/* ── NOTE POPOVER ── */
+.note-popover {
+  position: fixed;
+  width: 380px;
+  min-height: 200px;
+  max-height: 520px;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border-dark);
+  border-top: 3px solid var(--orange);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(3,27,48,0.22), 0 2px 8px rgba(3,27,48,0.12);
+  display: none;
+  flex-direction: column;
+  z-index: 500;
+  resize: both;
+  overflow: hidden;
+  animation: popIn 0.15s ease;
+}
+.note-popover.open { display: flex; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Drag handle */
+.note-pop-header {
+  background: var(--navy-deep);
+  padding: 10px 12px 10px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: move;
+  user-select: none;
+  flex-shrink: 0;
+}
+.note-pop-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange-light);
+  flex-shrink: 0;
+}
+.note-pop-item {
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note-pop-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+.note-pop-close:hover { color: white; }
+
+/* Notes list */
+.note-pop-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  min-height: 60px;
+}
+
+.note-pop-entry {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 8px 32px 8px 10px;
+  margin-bottom: 7px;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.note-pop-entry:hover { border-color: var(--navy-mid); }
+.note-pop-entry.editing {
+  border-color: var(--orange);
+  background: var(--bg-white);
+  padding: 0;
+}
+
+.note-pop-entry-date {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.note-pop-entry-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.note-pop-entry-edit {
+  width: 100%;
+  min-height: 80px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.55;
+  resize: none;
+  padding: 8px 10px;
+}
+.note-pop-del {
+  position: absolute;
+  top: 6px; right: 6px;
+  background: none; border: none;
+  font-size: 13px;
+  color: var(--text-light);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+  line-height: 1;
+}
+.note-pop-entry:hover .note-pop-del { opacity: 1; }
+.note-pop-del:hover { color: var(--orange); }
+
+.note-pop-empty {
+  text-align: center;
+  padding: 24px 10px;
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+/* Input area */
+.note-pop-footer {
+  border-top: 1px solid var(--border);
+  padding: 8px 10px;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.note-pop-input {
+  width: 100%;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  resize: none;
+  outline: none;
+  min-height: 64px;
+  max-height: 160px;
+  line-height: 1.5;
+  transition: border-color 0.15s;
+}
+.note-pop-input:focus { border-color: var(--orange); }
+.note-pop-input::placeholder { color: var(--text-light); }
+.note-pop-add {
+  margin-top: 6px;
+  width: 100%;
+  padding: 7px;
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.note-pop-add:hover { background: var(--orange-light); }
+.note-pop-hint {
+  font-size: 10px;
+  color: var(--text-light);
+  margin-top: 4px;
+  text-align: right;
+  font-style: italic;
+}
+
+/* ── TOOLTIP ── */
+.tooltip {
+  position: fixed;
+  background: var(--navy-deep);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+  z-index: 300;
+  opacity: 0;
+  transition: opacity 0.1s;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(3,27,48,0.3);
+  border-left: 3px solid var(--orange);
+}
+.tooltip.show { opacity: 1; }
+
+/* ── CROSS OUT ── */
+.sec-row.crossed { opacity: 0.45; }
+.sec-row.crossed .sec-name { text-decoration: line-through; text-decoration-thickness: 2px; }
+.sec-crossed-text { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+.sec-cross-btn {
+  margin-left: 6px;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+  border-radius: 3px;
+  font-size: 10px;
+  padding: 2px 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.15s;
+}
+.sec-cross-btn:hover { background: rgba(0,0,0,0.4); color: white; }
+
+/* ── NOTE PINS ── */
+.note-pin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.note-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(3,27,48,0.3);
+  transition: transform 0.15s;
+  flex-shrink: 0;
+}
+
+.note-pin:hover .note-pin-dot { transform: scale(1.4); }
+
+.note-pin-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy-deep);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  max-width: 220px;
+  white-space: normal;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(3,27,48,0.3);
+  border-left: 3px solid var(--orange);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 200;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+}
+
+.note-pin:hover .note-pin-tooltip { opacity: 1; }
+
+/* ── SPLIT PANEL HEADERS ── */
+
+
+
+
+
+
+
+/* Remove sticky from labels since left panel IS the frozen column */
+
+
+/* Right panel rows just show the timeline */
+
+
+/* Left panel rows — full width label */
+.gantt-left .sec-row { background: inherit; }
+
+
+
+
+/* Right panel rows — just the timeline strip */
+
+
+
+
+
+
+
+
+
+
+/* Add/section rows on left panel */
+
+
+
+
+
+/* Right panel add rows — blank spacers same height */
+
+
+
+
+/* ── DRAG & DROP REORDERING ── */
+.drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 100%;
+  cursor: grab;
+  color: rgba(255,255,255,0.3);
+  font-size: 14px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+  user-select: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 2px;
+}
+.drag-handle::before, .drag-handle::after {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.drag-handle span {
+  display: block;
+  width: 12px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.sec-row:hover .drag-handle { opacity: 0.5; }
+.sec-row:hover .drag-handle:hover { opacity: 1; }
+.item-row:hover .drag-handle { opacity: 0.4; color: var(--text-light); }
+.item-row:hover .drag-handle:hover { opacity: 1; color: var(--navy-mid); }
+
+/* The row being dragged */
+.row-dragging {
+  opacity: 0.4;
+  outline: 2px dashed var(--orange);
+}
+
+/* Drop indicator line */
+.drop-indicator {
+  height: 3px;
+  background: var(--orange);
+  position: relative;
+  pointer-events: none;
+  z-index: 100;
+  margin: 0;
+  box-shadow: 0 0 8px rgba(232,96,32,0.5);
+}
+.drop-indicator::before {
+  content: '';
+  position: absolute;
+  left: -5px; top: -4px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+/* Section drop zone highlight */
+.drop-section-target {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+
+
+/* ── BAR ANNOTATION (double-click to edit) ── */
+.g-bar.has-annotation { cursor: grab; }
+.g-bar.has-annotation::before {
+  content: '';
+  position: absolute;
+  top: 3px; right: 3px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.7);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.bar-annotation-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  color: rgba(255,255,255,0.92);
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  white-space: normal;
+  word-wrap: break-word;
+  line-height: 1.35;
+  font-style: italic;
+}
+
+.bar-annotation-editor {
+  position: absolute;
+  inset: 4px 28px 4px 6px;
+  background: rgba(0,0,0,0.35);
+  border: 1.5px solid rgba(255,255,255,0.6);
+  border-radius: 3px;
+  color: white;
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px;
+  padding: 2px 8px;
+  outline: none;
+  z-index: 10;
+  resize: none;
+  cursor: text;
+}
+.bar-annotation-editor::placeholder { color: rgba(255,255,255,0.4); font-style: italic; }
+
+/* ── INLINE TEXT EDITING (titles + task names) ── */
+.editable-title {
+  cursor: text;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+.editable-title:hover { background: rgba(255,255,255,0.08); }
+
+.title-editor {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: inherit;
+  font-weight: inherit;
+  color: white;
+  background: rgba(0,0,0,0.3);
+  border: 1.5px solid rgba(255,255,255,0.5);
+  border-radius: 3px;
+  padding: 2px 8px;
+  outline: none;
+  width: 100%;
+  min-width: 200px;
+  letter-spacing: inherit;
+}
+
+.item-text-editor {
+  font-family: 'Barlow', sans-serif;
+  font-size: 23px;
+  color: var(--text);
+  background: white;
+  border: 2px solid var(--orange);
+  border-radius: 4px;
+  padding: 4px 8px;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+  resize: none;
+}
+
+.edit-hint {
+  font-size: 10px;
+  color: var(--text-light);
+  font-style: italic;
+  margin-top: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.item-text:hover + .edit-hint, .editable-title:hover + .edit-hint { opacity: 1; }
+
+
+/* ── ADD ROW / ADD SECTION ── */
+.add-item-row {
+  display: flex;
+  height: 46px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  align-items: center;
+}
+
+.add-item-row:hover { background: #edf1f5; }
+
+.add-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 0 32px;
+  width: var(--label-w);
+  min-width: var(--label-w);
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-light);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+  text-align: left;
+  position: sticky;
+  left: 0;
+}
+.add-item-btn:hover { color: var(--navy-mid); }
+.add-item-btn .plus { font-size: 20px; font-weight: 300; color: var(--orange); line-height: 1; }
+
+.add-section-row {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  background: var(--bg);
+  border-top: 2px dashed var(--border-dark);
+}
+.add-section-row:hover { background: #edf1f5; }
+
+.add-section-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 0 24px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+  position: sticky;
+  left: 0;
+}
+.add-section-btn:hover { color: var(--orange); }
+.add-section-btn .plus { font-size: 26px; font-weight: 300; color: var(--orange); line-height: 1; }
+
+/* Inline add input */
+.add-inline-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  border-bottom: 1px solid var(--border);
+  background: #f0f6ff;
+  padding: 0 12px 0 32px;
+  border-left: 3px solid var(--orange);
+  position: sticky;
+  left: 0;
+  width: 100%;
+}
+
+.add-inline-input {
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  border: 1.5px solid var(--orange);
+  border-radius: 4px;
+  padding: 6px 12px;
+  outline: none;
+  flex: 1;
+  max-width: 540px;
+  background: white;
+}
+.add-inline-input::placeholder { color: var(--text-light); }
+
+.add-inline-confirm {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.add-inline-confirm:hover { background: var(--orange-light); }
+
+.add-inline-cancel {
+  font-size: 18px;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.15s;
+}
+.add-inline-cancel:hover { color: var(--orange); }
+
+/* Section add: bigger input */
+.add-inline-row.section-add {
+  background: var(--navy-deep);
+  border-left: 3px solid var(--orange);
+  padding-left: 24px;
+}
+.add-inline-row.section-add .add-inline-input {
+  font-size: 18px;
+  max-width: 600px;
+}
+.add-inline-row.section-add .add-inline-cancel { color: rgba(255,255,255,0.4); }
+.add-inline-row.section-add .add-inline-cancel:hover { color: white; }
+
+
+/* ── ITEM STATUS & CROSS ── */
+.item-row.crossed .item-text { text-decoration: line-through; color: var(--text-light); opacity: 0.5; }
+.item-row.crossed .g-bar { opacity: 0.2; }
+
+.item-status {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.item-status.s-draft    { background: rgba(180,180,180,0.18); color: #7a7a7a; border: 1.5px solid #bbb; }
+.item-status.s-planned  { background: rgba(44,95,138,0.14);  color: var(--navy-mid); border: 1.5px solid var(--navy-mid); }
+.item-status.s-done     { background: rgba(108,192,74,0.15); color: var(--green); border: 1.5px solid var(--green); }
+
+.item-cross-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border-dark);
+  background: transparent;
+  color: var(--text-light);
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  line-height: 1;
+}
+.item-cross-btn:hover { background: var(--bg); color: var(--orange); border-color: var(--orange); }
+.item-row.crossed .item-cross-btn { background: rgba(232,96,32,0.1); color: var(--orange); border-color: var(--orange); }
+
+
+/* Save toast */
+.save-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--navy-deep);
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 7px 16px;
+  border-radius: 4px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 400;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.save-toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-brand">
+    <div class="vfs-logo">vfs.</div>
+    <div class="header-title-wrap">
+      <div class="header-title">Onboarding Plan</div>
+      <div class="header-sub">Andrei Tjutrin · VFS Global</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="meta-item">
+      <div class="meta-label">Start Date</div>
+      <div class="meta-value">13 Apr 2026</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Sections</div>
+      <div class="meta-value" id="metaSections">—</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Total Items</div>
+      <div class="meta-value" id="metaItems">—</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Completed</div>
+      <div class="meta-value" id="metaDone" style="color:var(--green)">0</div>
+    </div>
+  </div>
+  <div class="header-progress">
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="prog-pct" id="progPct">0%</div>
+    <div style="display:flex;gap:8px;margin-left:20px;flex-shrink:0;">
+      <button onclick="collapseAll()" style="
+        font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+        letter-spacing:0.08em;text-transform:uppercase;padding:8px 14px;
+        background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);
+        border:1px solid rgba(255,255,255,0.2);border-radius:4px;cursor:pointer;
+        transition:background 0.15s;
+      " onmouseover="this.style.background='rgba(255,255,255,0.18)'"
+         onmouseout="this.style.background='rgba(255,255,255,0.1)'">▶ Collapse</button>
+      <button onclick="expandAll()" style="
+        font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+        letter-spacing:0.08em;text-transform:uppercase;padding:8px 14px;
+        background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);
+        border:1px solid rgba(255,255,255,0.2);border-radius:4px;cursor:pointer;
+        transition:background 0.15s;
+      " onmouseover="this.style.background='rgba(255,255,255,0.18)'"
+         onmouseout="this.style.background='rgba(255,255,255,0.1)'">▼ Expand</button>
+      <button onclick="exportJSON()" style="
+        font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+        letter-spacing:0.08em;text-transform:uppercase;padding:8px 18px;
+        background:var(--orange);color:white;
+        border:none;border-radius:4px;cursor:pointer;
+        transition:background 0.15s;
+      " onmouseover="this.style.background='#F07840'"
+         onmouseout="this.style.background='var(--orange)'">↓ Export</button>
+    </div>
+  </div>
+</header>
+
+<!-- GANTT -->
+<div class="gantt-outer">
+  <div class="gantt" id="gantt">
+    <!-- Header -->
+    <div class="gantt-head" id="ganttHead">
+      <div class="gh-label"><span>Section / Task</span></div>
+      <div class="gh-timeline">
+        <div class="gh-weeks" id="ghWeeks"></div>
+        <div class="gh-days" id="ghDays"></div>
+      </div>
+    </div>
+    <!-- Body -->
+    <div id="ganttBody"></div>
+  </div>
+</div>
+
+<!-- NOTE POPOVER (floating, draggable) -->
+<div class="note-popover" id="notePopover">
+  <div class="note-pop-header" id="notePopHeader">
+    <span class="note-pop-title">💬 Notes</span>
+    <span class="note-pop-item" id="notePopItem"></span>
+    <button class="note-pop-close" onclick="closeNote()">×</button>
+  </div>
+  <div class="note-pop-body" id="notePopBody"></div>
+  <div class="note-pop-footer">
+    <textarea class="note-pop-input" id="notePopInput" placeholder="Type a note… Ctrl+Enter to save"></textarea>
+    <button class="note-pop-add" onclick="submitNote()">+ Add Note</button>
+    <div class="note-pop-hint">Click any note to edit · Drag header to move</div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+<div class="save-toast" id="saveToast">✓ Saved</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────
+const SECTIONS = [
+  { id:'portfolio', icon:'', color:'#1A3A5C', title:'Product Portfolio',
+    wkStart:1, wkDur:2,
+    annotation:'Understand VFS product portfolio, how it is structured, what it contains, and how products are built and managed.',
+    items:[
+      ['Map the full product and service portfolio','Question'],
+      ['Identify internal vs. outsourced vs. third-party components','Question'],
+      ['Understand how outsourced product management preserves client context','Question'],
+      ['Map products used by UKVI and Ireland vs. the full portfolio','Question'],
+      ['Assess each product lifecycle — mature, ageing, or modernisation candidate','Question'],
+      ['Assess technical team composition — skills available and key gaps','People'],
+    ]
+  },
+  { id:'clientrel', icon:'', color:'#2C5F8A', title:'Client Relationships',
+    wkStart:1, wkDur:3,
+    annotation:'Understand the technology-focused contractual and operational relationship with UKVI and Ireland.',
+    items:[
+      ['Understand UKVI and Ireland contracts — scope, SLAs, OLAs, and key clauses','Commercial'],
+      ['Understand vendor and supplier contract structure','Commercial'],
+      ['Understand vendor governance — escalation paths and review cycles','Commercial'],
+      ['Understand inherited UKVI and Ireland commitments — history and outstanding items','Question'],
+      ['Understand change request process — frequency, speed, and outcomes','Question'],
+      ['Understand how technology business cases are built and approved','Commercial'],
+    ]
+  },
+  { id:'architecture', icon:'', color:'#0D5A94', title:'Architecture & Technical Design',
+    wkStart:1, wkDur:3,
+    annotation:'Read and understand how applications are built well enough to hold technical conversations with clients, assess feasibility, and judge effort.',
+    items:[
+      ['Understand architecture style per product — monolith, microservices, or hybrid','Question'],
+      ['Read architecture docs; access AI codebase tool for self-serve queries','Access'],
+    ]
+  },
+  { id:'tenancy', icon:'', color:'#0F7A8C', title:'Tenancy Model & Hosting',
+    wkStart:2, wkDur:2,
+    annotation:'Understand what is shared across clients, what is isolated, and how hosting constraints are handled.',
+    items:[
+      ['Understand what is shared vs. isolated across clients','Question'],
+      ['Understand how multi-tenancy is implemented technically across the portfolio','Question'],
+      ['Understand hosting solutions — on-premise mandates and data privacy compliance','Risk'],
+      ['Understand how deployments are handled across tenants','Question'],
+    ]
+  },
+  { id:'integration', icon:'', color:'#1A4B7C', title:'Integration & Data Flow',
+    wkStart:2, wkDur:3,
+    annotation:'Understand all integrations built for government clients and how data moves across the system.',
+    items:[
+      ['Read UKVI and Ireland integrations — data flows and failure handling','Question'],
+      ['Understand data flow per application — captured, stored at rest and in transit','Question'],
+      ['Understand how data residency requirements are implemented','Risk'],
+      ['Understand data retention and deletion mechanisms','Risk'],
+    ]
+  },
+  { id:'reporting', icon:'', color:'#1A6B6B', title:'Reporting & Analytics',
+    wkStart:3, wkDur:2,
+    annotation:'Understand the reporting architecture, what data is available, and how it is used operationally.',
+    items:[
+      ['Understand reporting architecture — what data is stored online and on-site','Question'],
+      ['Understand ETL processes, tooling, and how data feeds into business reporting','Question'],
+      ['Understand operational data use — VAC performance and client workflow monitoring','Question'],
+      ['Gain access to the data platform and reporting tools for direct analysis','Access'],
+      ['Understand how AI is being used to support data analysis and reporting','Question'],
+    ]
+  },
+  { id:'teams', icon:'', color:'#2D6A4F', title:'Product Teams & Operating Model',
+    wkStart:1, wkDur:4,
+    annotation:'Understand how product work is organised, how decisions are made, and how delivery works.',
+    items:[
+      ['Understand product team structure — by product, client, or codebase','People'],
+      ['Understand team size and composition per product','People'],
+      ['Understand product strategy — ownership and link to client commitments','Question'],
+      ['Understand how features are requested, prioritised, and delivered','Question'],
+      ['Understand how client feedback feeds into defects and enhancements','Question'],
+      ['Understand the delivery framework — SAFe, Scrum, Shape Up, etc.','Question'],
+      ['Understand the backlog — priorities, blockers, and deprioritised items','Access'],
+      ['Understand the product roadmap — build, maintenance, and client communication','Access'],
+      ['Understand AI use by product managers and benefits vs. pre-AI approach','Question'],
+    ]
+  },
+  { id:'costmodel', icon:'', color:'#8A5C1A', title:'Cost Model',
+    wkStart:2, wkDur:2,
+    annotation:'Understand how technology is priced and charged — per client, per product, and across shared infrastructure.',
+    items:[
+      ['Understand tech cost structure — per client, per product, shared infra','Commercial'],
+      ['Understand how AI integration has changed cost structures','Commercial'],
+    ]
+  },
+  { id:'revenue', icon:'', color:'#6B4A1A', title:'Revenue',
+    wkStart:2, wkDur:1,
+    annotation:'Understand the revenue picture at a high level. Will expand later.',
+    items:[
+      ['Understand how technology solutions contribute to revenue and growth','Commercial'],
+      ['Understand e-visa impact on UKVI and Ireland — plans and revenue effect','Commercial'],
+    ]
+  },
+  { id:'cicd', icon:'', color:'#1A4E6B', title:'CI/CD & Engineering Practices',
+    wkStart:3, wkDur:2,
+    annotation:'Understand how software is built, tested, and released.',
+    items:[
+      ['Understand the full CI/CD pipeline per application','Question'],
+      ['Understand deployment frequency and how multi-tenant deployments are handled','Question'],
+      ['Understand the testing approach — TDD, separate QA team, or a mix','Question'],
+    ]
+  },
+  { id:'ai', icon:'', color:'#3D1A6B', title:'AI Adoption',
+    wkStart:4, wkDur:2,
+    annotation:'Understand the current state of AI usage across the business and in products.',
+    items:[
+      ['Understand AI integration in development — tooling, code gen, testing, PR review','Question'],
+      ['Understand which AI models and platforms are in use and how they are governed','Question'],
+      ['Understand AI in products — automated decisions, document processing, biometrics','Question'],
+      ['Assess whether AI adoption is fully leveraged vs. what is possible','Question'],
+    ]
+  },
+  { id:'isms', icon:'', color:'#6B1A1A', title:'Information Security Management System',
+    wkStart:3, wkDur:3,
+    annotation:'Understand the security posture, certifications, key controls, and historical risk context.',
+    items:[
+      ['Understand certifications held — scope and legal entities covered','Risk'],
+      ['Understand ISO 27001:2022 key controls — identity, access, crypto, logging, secure dev, change mgmt, supplier, cloud, BCP/DR','Risk'],
+      ['Understand the VFS data breach — what happened and what changed','Risk'],
+    ]
+  },
+  { id:'observability', icon:'', color:'#1E5070', title:'Observability & Automated Operations',
+    wkStart:4, wkDur:2,
+    annotation:'Understand how the organisation monitors systems, detects issues, and self-heals.',
+    items:[
+      ['Understand centralised logging, monitoring, and alerting setup and tooling','Question'],
+      ['Understand automated operational capabilities — self-healing and auto-scaling','Question'],
+    ]
+  },
+  { id:'incidents', icon:'', color:'#5C3D1A', title:'Defect & Incident Management',
+    wkStart:3, wkDur:2,
+    annotation:'Understand how defects and incidents are tracked, prioritised, and resolved.',
+    items:[
+      ['Understand P1/P2 definitions, obligations, and incident backlog','Question'],
+      ['Understand how incidents are managed and resolved per product and per client','Question'],
+      ['Understand defect tracking and link to contractual obligations','Question'],
+    ]
+  },
+  { id:'techdebt', icon:'', color:'#3A3A1A', title:'Technical Debt & Modernisation',
+    wkStart:4, wkDur:2,
+    annotation:'Understand the technical constraints and what modernisation plans exist.',
+    items:[
+      ['Understand architectural pain points, constraints, and product lifecycle stages','Question'],
+      ['Understand modernisation plans — what is planned and what is blocked','Question'],
+    ]
+  },
+  { id:'onboarding', icon:'', color:'#E86020', title:'Business Onboarding',
+    wkStart:1, wkDur:2,
+    annotation:'Establish presence, relationships, and context in the first weeks.',
+    items:[
+      ['Visit VAC in London','Access'],
+      ['Endorse the onboarding plan with Kingsley','People'],
+      ['Meet main client counterparts at UKVI and Ireland','People'],
+      ['Understand ongoing client technology initiatives and VFS commitments','Question'],
+      ['Understand current client pain points','Question'],
+      ['Understand strategy for client contract renewals and technology commitments','Commercial'],
+      ['Meet key VFS internal stakeholders and collect pain points per stakeholder','People'],
+    ]
+  },
+  { id:'yearplan', icon:'', color:'#2D4A1A', title:'Year 1 Plan',
+    wkStart:4, wkDur:2,
+    annotation:'Define and align on what success looks like in the first year.',
+    items:[
+      ['Draft Year 1 objectives for the role','Question'],
+      ['Review and approve with relevant stakeholders','People'],
+    ]
+  },
+];
+
+const TAG_COLORS = {
+  Question:   '#06345B',
+  Access:     '#0A4B7C',
+  Commercial: '#B8860B',
+  Risk:       '#C0392B',
+  People:     '#2D6A4F',
+};
+
+const DAYS = 45;   // 9 weeks × 5 working days
+let DAY_W = 46;    // mutable — matches --day-w CSS variable
+const WORK_DAYS = ['M','T','W','T','F'];
+
+// ── STATE ─────────────────────────────────────────────────
+let state = {};
+
+const DATA_VERSION = '2026-03-v4'; // bump this to force a clean reset
+
+function initState() {
+  // If version changed, clear all saved state so new content loads fresh
+  const savedVersion = localStorage.getItem('vfs_data_version');
+  if (savedVersion !== DATA_VERSION) {
+    localStorage.removeItem('vfs_onboarding_plan');
+    localStorage.removeItem('vfs_onboarding_sections');
+    localStorage.setItem('vfs_data_version', DATA_VERSION);
+  }
+
+  // Restore SECTIONS structure first (titles, order, custom sections, item text)
+  const savedSections = localStorage.getItem('vfs_onboarding_sections');
+  if (savedSections) {
+    try {
+      const snap = JSON.parse(savedSections);
+      SECTIONS.length = 0;
+      snap.forEach(s => SECTIONS.push(s));
+    } catch(e) { console.warn('Could not restore sections:', e); }
+  }
+
+  // Restore state (bar positions, statuses, notes etc.)
+  const saved = localStorage.getItem('vfs_onboarding_plan');
+  if (saved) { try { state = JSON.parse(saved); return; } catch(e){} }
+
+  // Fresh defaults
+  SECTIONS.forEach(sec => {
+    state[sec.id] = { collapsed: false, crossed: false, annotation: sec.annotation || '' };
+    sec.items.forEach((item, i) => {
+      const s = (sec.wkStart - 1) * 5;
+      const d = Math.max(2, Math.floor(sec.wkDur * 5 * 0.7));
+      const offset = Math.floor(i * (sec.wkDur * 5) / sec.items.length);
+      state[`${sec.id}-${i}`] = {
+        done: false, notes: [], annotation: '',
+        start: Math.min(44, s + offset),
+        dur: Math.min(d, 45 - s - offset),
+        status: 'draft', crossed: false,
+      };
+    });
+  });
+}
+
+function save() {
+  try {
+    localStorage.setItem('vfs_onboarding_plan', JSON.stringify(state));
+    // Also persist SECTIONS structure so titles, order, custom sections survive page reload
+    const secSnapshot = SECTIONS.map(sec => ({
+      id: sec.id, icon: sec.icon, color: sec.color,
+      title: sec.title, wkStart: sec.wkStart, wkDur: sec.wkDur,
+      isBiz: sec.isBiz || false,
+      items: sec.items
+    }));
+    localStorage.setItem('vfs_onboarding_sections', JSON.stringify(secSnapshot));
+    showSaveToast();
+  } catch(e) { console.warn('localStorage unavailable', e); }
+  updateProgress();
+}
+
+function showSaveToast() {
+  const t = document.getElementById('saveToast');
+  if (!t) return;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+// ── PROGRESS ──────────────────────────────────────────────
+function updateProgress() {
+  const keys = SECTIONS.flatMap((s,_) => s.items.map((_,i) => `${s.id}-${i}`));
+  const done = keys.filter(k => state[k]?.done).length;
+  const pct = Math.round(done / keys.length * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progPct').textContent = pct + '%';
+  document.getElementById('metaDone').textContent = done;
+  document.getElementById('metaItems').textContent = keys.length;
+  document.getElementById('metaSections').textContent = SECTIONS.length;
+}
+
+// ── BUILD HEADER ──────────────────────────────────────────
+// Start date: 13 April 2026 (Monday)
+const START_DATE = new Date(2026, 3, 13); // month is 0-indexed
+
+function addWorkDays(date, days) {
+  const d = new Date(date);
+  let added = 0;
+  while (added < days) { d.setDate(d.getDate()+1); if(d.getDay()!==0&&d.getDay()!==6) added++; }
+  return d;
+}
+
+function workDayDate(idx) {
+  // idx 0 = 13 Apr, idx 1 = 14 Apr, etc. (skipping weekends)
+  return addWorkDays(new Date(START_DATE.getTime() - 86400000), idx + 1);
+}
+
+function fmtDate(d) {
+  return d.toLocaleDateString('en-GB', { day:'numeric', month:'short' });
+}
+
+function buildHeader() {
+  // Cycle through colour palette for 9 weeks
+  const wkPalette = [
+    'rgba(232,96,32,0.9)',
+    'rgba(10,75,124,0.9)',
+    'rgba(14,90,148,0.9)',
+    'rgba(26,107,107,0.9)',
+    'rgba(93,44,130,0.85)',
+    'rgba(180,100,20,0.85)',
+    'rgba(14,108,90,0.85)',
+    'rgba(50,80,140,0.85)',
+    'rgba(160,60,60,0.85)',
+  ];
+  const wh = document.getElementById('ghWeeks');
+  const totalWeeks = Math.ceil(DAYS / 5);
+  for (let w = 0; w < totalWeeks; w++) {
+    const wkStart = workDayDate(w * 5);
+    const wkEnd   = workDayDate(Math.min(w * 5 + 4, DAYS - 1));
+    const el = document.createElement('div');
+    el.className = 'gh-week';
+    el.style.cssText = `width:${DAY_W*5}px; background:${wkPalette[w % wkPalette.length]};`;
+    el.textContent = `Wk ${w+1}  ·  ${fmtDate(wkStart)} – ${fmtDate(wkEnd)}`;
+    wh.appendChild(el);
+  }
+  const dh = document.getElementById('ghDays');
+  for (let d = 0; d < DAYS; d++) {
+    const dt = workDayDate(d);
+    const isMonday = d % 5 === 0;
+    const el = document.createElement('div');
+    el.className = 'gh-day' + (isMonday ? ' mon' : '');
+    el.title = fmtDate(dt);
+    el.textContent = WORK_DAYS[d % 5];
+    dh.appendChild(el);
+  }
+}
+
+
+// Pre-resolved colour map so CSS vars work in inline styles
+const COLOR_MAP = {
+  'var(--s0)':  '#06345B',
+  'var(--s1)':  '#0A4B7C',
+  'var(--s2)':  '#0D5A94',
+  'var(--s3)':  '#1166A0',
+  'var(--s4)':  '#0F7A8C',
+  'var(--s5)':  '#1A6B6B',
+  'var(--s6)':  '#0E5C7A',
+  'var(--s7)':  '#1A4E6B',
+  'var(--s8)':  '#24536E',
+  'var(--s9)':  '#2D6470',
+  'var(--s10)': '#3A5F6E',
+  'var(--s11)': '#1E5070',
+  'var(--s12)': '#114060',
+  'var(--s-biz)': '#E86020',
+};
+
+function resolveColor(c) {
+  if (!c) return '#06345B';
+  if (c.startsWith('var(')) return COLOR_MAP[c] || '#06345B';
+  return c;
+}
+
+// ── BUILD BODY ────────────────────────────────────────────
+function buildBody() {
+  const body = document.getElementById('ganttBody');
+  body.innerHTML = '';
+
+  SECTIONS.forEach(sec => {
+    const isOpen    = !state[sec.id]?.collapsed;
+    const isCrossed = !!state[sec.id]?.crossed;
+
+    const starts = sec.items.map((_,i) => state[`${sec.id}-${i}`]?.start ?? 0);
+    const ends   = sec.items.map((_,i) => (state[`${sec.id}-${i}`]?.start ?? 0) + (state[`${sec.id}-${i}`]?.dur ?? 3));
+    const minS = starts.length ? Math.min(...starts) : 0;
+    const maxE = ends.length   ? Math.max(...ends)   : 5;
+    const doneCount = sec.items.filter((_,i) => state[`${sec.id}-${i}`]?.done).length;
+    const resolvedSecColor = resolveColor(sec.color);
+    // Minimalist: all sections same dark navy, differentiated only by stripe colour
+    const secBg = 'var(--navy-deep)';
+
+    // ── Section row (unified: label + timeline in one flex row) ──
+    const secRow = document.createElement('div');
+    secRow.className = `sec-row ${isOpen?'open':'closed'}${isCrossed?' crossed':''}`;
+    secRow.id = `sec-${sec.id}`;
+    secRow.style.background = secBg;
+
+    const resolvedColor = resolveColor(sec.color);
+    const barBg = 'rgba(255,255,255,0.18)';  // uniform white stripe on navy for all sections
+
+    secRow.innerHTML = `
+      <div class="sec-label" style="background:inherit">
+        <div class="sec-stripe" style="background:${resolvedSecColor}"></div>
+        <div class="drag-handle" data-drag-sec="${sec.id}" title="Drag to reorder section"><span></span></div>
+        <span class="sec-toggle" id="tog-${sec.id}">▼</span>
+        <span class="sec-name editable-title ${isCrossed?'sec-crossed-text':''}" data-secid="${sec.id}" title="Double-click to rename">${sec.title}</span>
+        <span class="sec-count">${doneCount}/${sec.items.length}</span>
+        <button class="sec-cross-btn" id="cross-${sec.id}"
+          onclick="event.stopPropagation();toggleCross('${sec.id}')">${isCrossed?'↩':'✕'}</button>
+      </div>
+      <div class="sec-timeline" style="background:var(--navy-deep)" id="stl-${sec.id}">
+        <div style="
+          position:absolute;left:${minS*DAY_W}px;width:${(maxE-minS)*DAY_W}px;
+          top:12px;bottom:12px;background:${barBg};
+          opacity:${isCrossed?0.25:0.9};border-radius:5px;
+          border:2px solid rgba(255,255,255,0.3);box-shadow:0 2px 10px rgba(0,0,0,0.4);
+        "></div>
+      </div>`;
+
+    secRow.querySelector('.sec-toggle').addEventListener('click', e => { e.stopPropagation(); toggleSec(sec.id); });
+    // Single click on name = toggle, double click = edit
+    secRow.querySelector('.sec-name').addEventListener('click', function(e) {
+      e.stopPropagation();
+      this._clickTimer = setTimeout(() => toggleSec(sec.id), 220);
+    });
+    secRow.querySelector('.sec-name').addEventListener('dblclick', function(e) {
+      e.stopPropagation();
+      clearTimeout(this._clickTimer);
+      onTitleDblClick(e);
+    });
+    // Double-click on section timeline = add/edit annotation
+    secRow.querySelector('.sec-timeline').addEventListener('dblclick', function(e) {
+      e.stopPropagation();
+      onSecTimelineDblClick(e, sec.id);
+    });
+    body.appendChild(secRow);
+    // Render saved section annotation
+    renderSecAnnotation(sec.id);
+
+    // ── Children ──
+    const children = document.createElement('div');
+    children.className = `item-children ${isOpen?'open':'closed'}`;
+    children.id = `ch-${sec.id}`;
+
+    sec.items.forEach((item, i) => {
+      const text = item[0], tag = item[1];
+      const key  = `${sec.id}-${i}`;
+      const ist  = state[key] || {};
+      const hasNotes   = ist.notes?.length > 0;
+      const tagColor   = TAG_COLORS[tag] || '#06345B';
+      const noteCount  = ist.notes?.length || 0;
+      const itemStatus = ist.status || 'draft';
+      const isCrossedItem = !!ist.crossed;
+
+      const notePins = hasNotes ? ist.notes.map((n,ni) => {
+        const pinDay = Math.min(DAYS-1,(ist.start||0)+Math.floor(ni*(ist.dur||3)/Math.max(1,noteCount)));
+        const pinX = pinDay*DAY_W + DAY_W/2;
+        return `<div class="note-pin" style="left:${pinX}px" onclick="openNote('${key}','${sec.id}',${i},this)">
+          <div class="note-pin-dot"></div>
+          <div class="note-pin-tooltip">${n.text.substring(0,80)}${n.text.length>80?'…':''}</div></div>`;
+      }).join('') : '';
+
+      const row = document.createElement('div');
+      row.className = `item-row${isCrossedItem?' crossed':''}`;
+      row.id = `row-${key}`;
+      row.innerHTML = `
+        <div class="item-label">
+          <div class="drag-handle" data-drag-item="${key}" title="Drag to reorder"><span></span></div>
+          <div class="item-dot" style="background:${tagColor}"></div>
+          <span class="item-text" data-itemkey="${key}" title="Double-click to edit">${text}</span>
+          <select class="item-status s-${itemStatus}" id="status-${key}"
+            onchange="setItemStatus('${key}',this.value)" onclick="event.stopPropagation()">
+            <option value="draft"   ${itemStatus==='draft'   ?'selected':''}>Draft</option>
+            <option value="planned" ${itemStatus==='planned' ?'selected':''}>Planned</option>
+            <option value="done"    ${itemStatus==='done'    ?'selected':''}>Done</option>
+          </select>
+          <button class="item-note-btn ${hasNotes?'has-note':''}" id="nbtn-${key}"
+            onclick="openNote('${key}','${sec.id}',${i},this)"
+            title="${hasNotes?noteCount+' note(s)':'Add note'}">${hasNotes?'💬'+noteCount:'💬'}</button>
+          <button class="item-cross-btn" id="xcross-${key}"
+            onclick="toggleItemCross('${key}')">${isCrossedItem?'↩':'✕'}</button>
+        </div>
+        <div class="item-timeline" id="tl-${key}">
+          <div class="g-bar" id="bar-${key}"
+            style="left:${(ist.start||0)*DAY_W}px;width:${(ist.dur||3)*DAY_W}px;background:var(--bar-color);"
+            data-key="${key}">
+            <div class="g-bar-resize" data-key="${key}" data-resize="1"></div>
+          </div>${notePins}
+        </div>`;
+      children.appendChild(row);
+    });
+
+    // + Add item row
+    const addItemRow = document.createElement('div');
+    addItemRow.className = 'add-item-row';
+    addItemRow.id = `add-item-${sec.id}`;
+    addItemRow.innerHTML = `<button class="add-item-btn" onclick="showAddItem('${sec.id}')"><span class="plus">+</span> Add item</button>`;
+    children.appendChild(addItemRow);
+
+    body.appendChild(children);
+  });
+
+  // + Add section row
+  const addSecRow = document.createElement('div');
+  addSecRow.className = 'add-section-row';
+  addSecRow.id = 'add-section-row';
+  addSecRow.innerHTML = `<button class="add-section-btn" onclick="showAddSection()"><span class="plus">+</span> Add section</button>`;
+  body.appendChild(addSecRow);
+
+  attachDrag();
+  document.querySelectorAll('.g-bar[data-key]').forEach(bar => renderBarAnnotation(bar, bar.dataset.key));
+  SECTIONS.forEach(sec => renderSecAnnotation(sec.id));
+}
+
+// No longer needed — single scroll container handles everything
+function syncScroll() {}
+
+
+
+
+
+// ── ADD ITEM ───────────────────────────────────────────────
+function showAddItem(secId) {
+  // Remove any existing inline input
+  document.querySelectorAll('.add-inline-row').forEach(el => el.remove());
+  // Restore any hidden add-item btn
+  document.querySelectorAll('.add-item-row').forEach(el => el.style.display = '');
+
+  const anchor = document.getElementById(`add-item-${secId}`);
+  if (!anchor) return;
+  anchor.style.display = 'none';
+
+  const row = document.createElement('div');
+  row.className = 'add-inline-row';
+  row.id = `inline-add-item-${secId}`;
+  row.innerHTML = `
+    <input class="add-inline-input" id="new-item-input-${secId}"
+      placeholder="Enter task name…" maxlength="200"
+      onkeydown="if(event.key==='Enter') confirmAddItem('${secId}'); if(event.key==='Escape') cancelAdd('${secId}', false);">
+    <button class="add-inline-confirm" onclick="confirmAddItem('${secId}')">Add</button>
+    <button class="add-inline-cancel" onclick="cancelAdd('${secId}', false)" title="Cancel">×</button>
+  `;
+  anchor.parentNode.insertBefore(row, anchor);
+  setTimeout(() => document.getElementById(`new-item-input-${secId}`)?.focus(), 50);
+}
+
+function confirmAddItem(secId) {
+  const input = document.getElementById(`new-item-input-${secId}`);
+  const text = input?.value.trim();
+  if (!text) { cancelAdd(secId, false); return; }
+
+  // Find the section and add the item
+  const sec = SECTIONS.find(s => s.id === secId);
+  if (!sec) return;
+  sec.items.push([text, 'Question']);
+
+  // Init state for new item
+  const i = sec.items.length - 1;
+  const key = `${secId}-${i}`;
+  state[key] = { done: false, notes: [], start: 0, dur: 5, status: 'draft', crossed: false };
+
+  cancelAdd(secId, false);
+  buildBody();
+  save();
+}
+
+function cancelAdd(secId, isSection) {
+  if (isSection) {
+    document.getElementById('inline-add-section')?.remove();
+    const btn = document.getElementById('add-section-row');
+    if (btn) btn.style.display = '';
+  } else {
+    document.getElementById(`inline-add-item-${secId}`)?.remove();
+    const anchor = document.getElementById(`add-item-${secId}`);
+    if (anchor) anchor.style.display = '';
+  }
+}
+
+// ── ADD SECTION ────────────────────────────────────────────
+function showAddSection() {
+  document.querySelectorAll('.add-inline-row').forEach(el => el.remove());
+  document.querySelectorAll('.add-item-row').forEach(el => el.style.display = '');
+
+  const anchor = document.getElementById('add-section-row');
+  if (!anchor) return;
+  anchor.style.display = 'none';
+
+  const row = document.createElement('div');
+  row.className = 'add-inline-row section-add';
+  row.id = 'inline-add-section';
+  row.innerHTML = `
+    <input class="add-inline-input" id="new-section-input"
+      placeholder="Enter section name…" maxlength="100"
+      onkeydown="if(event.key==='Enter') confirmAddSection(); if(event.key==='Escape') cancelAdd(null, true);">
+    <button class="add-inline-confirm" onclick="confirmAddSection()">Add Section</button>
+    <button class="add-inline-cancel" onclick="cancelAdd(null, true)" title="Cancel">×</button>
+  `;
+  anchor.parentNode.insertBefore(row, anchor);
+  setTimeout(() => document.getElementById('new-section-input')?.focus(), 50);
+}
+
+function confirmAddSection() {
+  const input = document.getElementById('new-section-input');
+  const title = input?.value.trim();
+  if (!title) { cancelAdd(null, true); return; }
+
+  // Generate a unique ID
+  const id = 'custom_' + Date.now();
+  const colors = ['#06345B','#0A4B7C','#0D5A94','#1166A0','#0F7A8C','#1A6B6B','#0E5C7A','#1A4E6B'];
+  const color = colors[SECTIONS.length % colors.length];
+
+  // Add to SECTIONS array
+  SECTIONS.push({
+    id, icon: '📌', color, title,
+    wkStart: 1, wkDur: 2,
+    items: []
+  });
+
+  // Init section state
+  state[id] = { collapsed: false, crossed: false };
+
+  cancelAdd(null, true);
+  buildBody();
+  save();
+}
+
+function toggleSec(id) {
+  state[id] = state[id] || {};
+  state[id].collapsed = !state[id].collapsed;
+  const open = !state[id].collapsed;
+  const isCrossed = !!state[id].crossed;
+  const row = document.getElementById(`sec-${id}`);
+  const ch  = document.getElementById(`ch-${id}`);
+  if (row) row.className = `sec-row ${open?'open':'closed'}${isCrossed?' crossed':''}`;
+  if (ch)  ch.className  = `item-children ${open?'open':'closed'}`;
+  const togEl = document.getElementById(`tog-${id}`);
+  if (togEl) togEl.textContent = open ? '▼' : '▶';
+  save();
+}
+
+function toggleCross(id) {
+  state[id] = state[id] || {};
+  state[id].crossed = !state[id].crossed;
+  buildBody();
+  save();
+}
+
+function expandAll()  { SECTIONS.forEach(s => { state[s.id]={...state[s.id],collapsed:false}; }); buildBody(); save(); }
+function collapseAll(){ SECTIONS.forEach(s => { state[s.id]={...state[s.id],collapsed:true};  }); buildBody(); save(); }
+
+
+function setItemStatus(key, value) {
+  state[key] = state[key] || {};
+  state[key].status = value;
+  // Update the select class for colour
+  const sel = document.getElementById(`status-${key}`);
+  if (sel) sel.className = `item-status s-${value}`;
+  // If done, visually mark the bar too
+  const bar = document.getElementById(`bar-${key}`);
+  if (bar) {
+    bar.style.opacity = '1';
+    bar.style.background = value === 'done' ? 'var(--green)' 
+                         : value === 'planned' ? '#1A4B7C'
+                         : 'var(--bar-color)';
+  }
+  save();
+}
+
+function toggleItemCross(key) {
+  state[key] = state[key] || {};
+  state[key].crossed = !state[key].crossed;
+  // Rebuild just this row
+  buildBody();
+  save();
+}
+
+function toggleDone(key) {
+  state[key] = state[key] || {};
+  state[key].done = !state[key].done;
+  const row = document.getElementById(`row-${key}`);
+  const chk = document.getElementById(`chk-${key}`);
+  if (row) row.className = `item-row${state[key].done?' done':''}`;
+  if (chk) chk.textContent = state[key].done ? '✓' : '';
+  const secId = key.split('-').slice(0,-1).join('-');
+  const sec = SECTIONS.find(s => s.id === secId);
+  if (sec) {
+    const doneCount = sec.items.filter((_,i) => state[`${sec.id}-${i}`]?.done).length;
+    const countEl = document.querySelector(`#sec-${secId} .sec-count`);
+    if (countEl) countEl.textContent = `${doneCount}/${sec.items.length}`;
+  }
+  save();
+}
+
+// ── DRAG ──────────────────────────────────────────────────
+let drag = null;
+const tooltip = document.getElementById('tooltip');
+
+
+// ── SECTION TIMELINE ANNOTATION ───────────────────────────
+function onSecTimelineDblClick(e, secId) {
+  const tl = document.getElementById(`stl-${secId}`);
+  if (!tl) return;
+  if (tl.querySelector('.bar-annotation-editor')) return;
+  tl.querySelector('.sec-annotation-text')?.remove();
+  const curText = state[secId]?.annotation || '';
+
+  // Put editor inside the summary bar so it's bounded by the bar shape
+  const bar = tl.querySelector('div');
+  const target = bar || tl;
+
+  const ta = document.createElement('textarea');
+  ta.className = 'bar-annotation-editor';
+  ta.value = curText;
+  ta.placeholder = 'Type a note…';
+  ta.rows = 1;
+  ta.style.cssText = 'position:absolute;top:4px;bottom:4px;left:8px;right:8px;z-index:10;background:rgba(0,0,0,0.4);border:1.5px solid rgba(255,255,255,0.6);border-radius:4px;color:white;font-family:Barlow,sans-serif;font-size:13px;padding:4px 10px;resize:none;outline:none;';
+  target.appendChild(ta);
+  ta.focus(); ta.select();
+
+  const save_ = () => {
+    const val = ta.value.trim();
+    state[secId] = state[secId] || {};
+    state[secId].annotation = val;
+    ta.remove();
+    renderSecAnnotation(secId);
+    save();
+  };
+  ta.addEventListener('blur', save_);
+  ta.addEventListener('keydown', e2 => {
+    if (e2.key === 'Escape') { ta.value = curText; save_(); }
+    if (e2.key === 'Enter' && !e2.shiftKey) { e2.preventDefault(); save_(); }
+  });
+  ta.addEventListener('mousedown', e2 => e2.stopPropagation());
+}
+
+function renderSecAnnotation(secId) {
+  const tl = document.getElementById(`stl-${secId}`);
+  if (!tl) return;
+  tl.querySelector('.sec-annotation-text')?.remove();
+  const text = state[secId]?.annotation;
+  if (!text) return;
+
+  // Find the summary bar div (first child div of tl)
+  const bar = tl.querySelector('div');
+  if (!bar) return;
+
+  const span = document.createElement('div');
+  span.className = 'sec-annotation-text';
+  // Position relative to the bar itself
+  span.style.cssText = `
+    position: absolute;
+    top: 0; bottom: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    pointer-events: none;
+    white-space: normal;
+    overflow: hidden;
+    word-wrap: break-word;
+    line-height: 1.4;
+    z-index: 3;
+    border-radius: 5px;
+  `;
+  span.textContent = text;
+  span.title = text;
+  // Append inside the bar div so it's clipped to the bar shape
+  bar.style.position = 'absolute'; // ensure already absolute
+  bar.appendChild(span);
+}
+
+// ── BAR ANNOTATION (task bars) ────────────────────────────
+function onBarDblClick(e) {
+  if (e.target.dataset.resize) return;
+  e.preventDefault(); e.stopPropagation();
+  const bar = e.currentTarget;
+  const key = bar.dataset.key;
+  // Already editing?
+  if (bar.querySelector('.bar-annotation-editor')) return;
+  // Remove existing text display
+  const existing = bar.querySelector('.bar-annotation-text');
+  if (existing) existing.remove();
+  const curText = state[key]?.annotation || '';
+  const ta = document.createElement('textarea');
+  ta.className = 'bar-annotation-editor';
+  ta.value = curText;
+  ta.placeholder = 'Type a note…';
+  ta.rows = 1;
+  bar.appendChild(ta);
+  bar.style.cursor = 'default';
+  ta.focus();
+  ta.select();
+  const save_ = () => {
+    const val = ta.value.trim();
+    state[key] = state[key] || {};
+    state[key].annotation = val;
+    ta.remove();
+    bar.style.cursor = '';
+    // Re-render annotation text
+    renderBarAnnotation(bar, key);
+    save();
+  };
+  ta.addEventListener('blur', save_);
+  ta.addEventListener('keydown', e2 => {
+    if (e2.key === 'Escape') { ta.value = curText; save_(); }
+    if (e2.key === 'Enter' && !e2.shiftKey) { e2.preventDefault(); save_(); }
+  });
+  // Stop drag starting while typing
+  ta.addEventListener('mousedown', e2 => e2.stopPropagation());
+}
+
+function renderBarAnnotation(bar, key) {
+  // Remove existing
+  bar.querySelector('.bar-annotation-text')?.remove();
+  const text = state[key]?.annotation;
+  if (text) {
+    bar.classList.add('has-annotation');
+    const span = document.createElement('div');
+    span.className = 'bar-annotation-text';
+    span.textContent = text;
+    span.title = text;
+    bar.appendChild(span);
+  } else {
+    bar.classList.remove('has-annotation');
+  }
+}
+
+// ── INLINE TITLE EDITING ───────────────────────────────────
+function onTitleDblClick(e) {
+  e.stopPropagation();
+  const el = e.currentTarget;
+  const secId = el.dataset.secid;
+  if (!secId) return;
+  const sec = SECTIONS.find(s => s.id === secId);
+  if (!sec) return;
+
+  const input = document.createElement('input');
+  input.className = 'title-editor';
+  input.style.fontSize = getComputedStyle(el).fontSize;
+  input.value = sec.title;
+  el.style.display = 'none';
+  el.parentNode.insertBefore(input, el.nextSibling);
+  input.focus(); input.select();
+
+  const finish = () => {
+    const val = input.value.trim();
+    if (val) sec.title = val;
+    input.remove();
+    el.style.display = '';
+    el.textContent = sec.title;
+    save();
+  };
+  input.addEventListener('blur', finish);
+  input.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') finish();
+    if (ev.key === 'Escape') { input.remove(); el.style.display = ''; }
+  });
+}
+
+// ── INLINE TASK TEXT EDITING ───────────────────────────────
+function onTaskDblClick(e) {
+  e.stopPropagation();
+  const el = e.currentTarget;
+  const key = el.dataset.itemkey;
+  if (!key) return;
+  const secId = key.split('-').slice(0,-1).join('-');
+  const idx = parseInt(key.split('-').slice(-1)[0]);
+  const sec = SECTIONS.find(s => s.id === secId);
+  if (!sec) return;
+
+  const ta = document.createElement('textarea');
+  ta.className = 'item-text-editor';
+  ta.value = sec.items[idx][0];
+  ta.rows = 2;
+  el.style.display = 'none';
+  el.parentNode.insertBefore(ta, el.nextSibling);
+  ta.focus(); ta.select();
+  // Auto-resize
+  ta.style.height = 'auto';
+  ta.style.height = ta.scrollHeight + 'px';
+  ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+
+  const finish = () => {
+    const val = ta.value.trim();
+    if (val) sec.items[idx][0] = val;
+    ta.remove();
+    el.style.display = '';
+    el.textContent = sec.items[idx][0];
+    save();
+  };
+  ta.addEventListener('blur', finish);
+  ta.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); finish(); }
+    if (ev.key === 'Escape') { ta.remove(); el.style.display = ''; }
+  });
+  ta.addEventListener('mousedown', ev => ev.stopPropagation());
+}
+
+// ── DRAG & DROP REORDERING ─────────────────────────────────
+let dndState = null;
+let dropIndicator = null;
+
+function initDropIndicator() {
+  if (dropIndicator) return;
+  dropIndicator = document.createElement('div');
+  dropIndicator.className = 'drop-indicator';
+  dropIndicator.style.display = 'none';
+  document.body.appendChild(dropIndicator);
+}
+
+function attachDragHandles() {
+  initDropIndicator();
+  document.querySelectorAll('[data-drag-sec]').forEach(h => h.addEventListener('mousedown', onSecDragStart));
+  document.querySelectorAll('[data-drag-item]').forEach(h => h.addEventListener('mousedown', onItemDragStart));
+}
+
+function onSecDragStart(e) {
+  e.preventDefault(); e.stopPropagation();
+  const secId = e.currentTarget.dataset.dragSec;
+  const el = document.getElementById(`sec-${secId}`);
+  if (!el) return;
+  dndState = { type:'section', secId, el, startY:e.clientY };
+  el.classList.add('row-dragging');
+  document.addEventListener('mousemove', onDndMove);
+  document.addEventListener('mouseup', onDndEnd);
+}
+
+function onItemDragStart(e) {
+  e.preventDefault(); e.stopPropagation();
+  const key = e.currentTarget.dataset.dragItem;
+  const parts = key.split('-');
+  const itemIdx = parseInt(parts[parts.length-1]);
+  const secId = parts.slice(0,-1).join('-');
+  const el = document.getElementById(`row-${key}`);
+  if (!el) return;
+  dndState = { type:'item', key, secId, itemIdx, el, startY:e.clientY };
+  el.classList.add('row-dragging');
+  document.addEventListener('mousemove', onDndMove);
+  document.addEventListener('mouseup', onDndEnd);
+}
+
+function onDndMove(e) {
+  if (!dndState) return;
+  if (dndState.type === 'section') moveSectionIndicator(e.clientY);
+  else moveItemIndicator(e.clientY);
+}
+
+function moveSectionIndicator(y) {
+  const body = document.getElementById('ganttBody');
+  const rows = [...body.querySelectorAll('.sec-row:not(.row-dragging)')];
+  let best = null, bestPos = 'after', bestDist = Infinity;
+  rows.forEach(row => {
+    const r = row.getBoundingClientRect();
+    const dTop = Math.abs(y - r.top), dBot = Math.abs(y - r.bottom);
+    if (dTop < bestDist) { bestDist = dTop; best = row; bestPos = 'before'; }
+    if (dBot < bestDist) { bestDist = dBot; best = row; bestPos = 'after'; }
+  });
+  if (best) {
+    const r = best.getBoundingClientRect();
+    showDropLine(bestPos === 'before' ? r.top : r.bottom);
+    dndState.targetEl = best; dndState.targetPos = bestPos;
+  }
+}
+
+function moveItemIndicator(y) {
+  const rows = [...document.querySelectorAll('.item-row:not(.row-dragging), .add-item-row')];
+  let best = null, bestPos = 'before', bestDist = Infinity;
+  rows.forEach(row => {
+    const r = row.getBoundingClientRect();
+    const dTop = Math.abs(y - r.top), dBot = Math.abs(y - r.bottom);
+    if (dTop < bestDist) { bestDist = dTop; best = row; bestPos = 'before'; }
+    if (dBot < bestDist) { bestDist = dBot; best = row; bestPos = 'after'; }
+  });
+  if (best) {
+    const r = best.getBoundingClientRect();
+    showDropLine(bestPos === 'before' ? r.top : r.bottom);
+    dndState.targetEl = best; dndState.targetPos = bestPos;
+  }
+}
+
+function showDropLine(y) {
+  if (!dropIndicator) return;
+  dropIndicator.style.display = 'block';
+  dropIndicator.style.position = 'fixed';
+  dropIndicator.style.top = (y-1)+'px';
+  dropIndicator.style.left = '0'; dropIndicator.style.right = '0';
+  dropIndicator.style.zIndex = '9999';
+}
+function hideDropLine() { if (dropIndicator) dropIndicator.style.display = 'none'; }
+
+function onDndEnd() {
+  document.removeEventListener('mousemove', onDndMove);
+  document.removeEventListener('mouseup', onDndEnd);
+  hideDropLine();
+  if (!dndState) return;
+  dndState.el?.classList.remove('row-dragging');
+  if (dndState.type === 'section') dropSection();
+  else dropItem();
+  dndState = null;
+}
+
+function dropSection() {
+  const { secId, targetEl, targetPos } = dndState;
+  if (!targetEl) return;
+  const fromIdx = SECTIONS.findIndex(s => s.id === secId);
+  const targetSecId = targetEl.id.replace('sec-', '');
+  let toIdx = SECTIONS.findIndex(s => s.id === targetSecId);
+  if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return;
+  const [sec] = SECTIONS.splice(fromIdx, 1);
+  toIdx = SECTIONS.findIndex(s => s.id === targetSecId);
+  if (targetPos === 'after') toIdx++;
+  SECTIONS.splice(Math.max(0, toIdx), 0, sec);
+  buildBody(); save();
+}
+
+function dropItem() {
+  const { key, secId, itemIdx, targetEl, targetPos } = dndState;
+  if (!targetEl) return;
+  const fromSec = SECTIONS.find(s => s.id === secId);
+  if (!fromSec) return;
+
+  let toSecId, toItemIdx;
+  if (targetEl.classList.contains('add-item-row')) {
+    toSecId = targetEl.id.replace('add-item-', '');
+    toItemIdx = (SECTIONS.find(s => s.id === toSecId)?.items.length) || 0;
+  } else {
+    const tKey = targetEl.id.replace('row-', '');
+    const parts = tKey.split('-');
+    toItemIdx = parseInt(parts[parts.length-1]);
+    toSecId = parts.slice(0,-1).join('-');
+    if (targetPos === 'after') toItemIdx++;
+  }
+
+  const toSec = SECTIONS.find(s => s.id === toSecId);
+  if (!toSec) return;
+
+  // Capture item and its state
+  const [item] = fromSec.items.splice(itemIdx, 1);
+  const savedState = state[key] ? {...state[key]} : { done:false, notes:[], start:0, dur:5, status:'draft', crossed:false, annotation:'' };
+
+  // Adjust index if same section and target was after source
+  let adjIdx = toItemIdx;
+  if (toSecId === secId && adjIdx > itemIdx) adjIdx--;
+  adjIdx = Math.max(0, Math.min(toSec.items.length, adjIdx));
+
+  toSec.items.splice(adjIdx, 0, item);
+
+  // Rebuild state keys for affected sections
+  rebuildStateKeys(secId);
+  if (toSecId !== secId) rebuildStateKeys(toSecId);
+
+  // Place saved state at new position
+  state[`${toSecId}-${adjIdx}`] = savedState;
+
+  buildBody(); save();
+}
+
+function rebuildStateKeys(secId) {
+  const sec = SECTIONS.find(s => s.id === secId);
+  if (!sec) return;
+  const snap = sec.items.map((_, i) =>
+    state[`${secId}-${i}`] || { done:false, notes:[], start:0, dur:5, status:'draft', crossed:false, annotation:'' }
+  );
+  snap.forEach((s, i) => { state[`${secId}-${i}`] = s; });
+}
+
+function attachDrag() {
+  attachDragHandles();
+  document.querySelectorAll('.g-bar').forEach(bar => {
+    bar.addEventListener('mousedown', onBarDown);
+    bar.addEventListener('mouseenter', showTip);
+    bar.addEventListener('mouseleave', hideTip);
+    bar.addEventListener('dblclick', onBarDblClick);
+  });
+  document.querySelectorAll('[data-resize="1"]').forEach(h => {
+    h.addEventListener('mousedown', onResizeDown);
+  });
+  // Attach task text editor (section titles are handled inline per-row above)
+  document.querySelectorAll('.item-text').forEach(el => {
+    el.addEventListener('dblclick', onTaskDblClick);
+  });
+}
+
+function dayLabel(start, dur) {
+  const s = start + 1;
+  const e = start + dur;
+  const sw = Math.ceil(s/5), sd = ((s-1)%5)+1;
+  const ew = Math.ceil(e/5), ed = ((e-1)%5)+1;
+  if (sw === ew) return `W${sw}D${sd}–D${ed}`;
+  return `W${sw}D${sd}–W${ew}D${ed}`;
+}
+
+function onBarDown(e) {
+  if (e.target.dataset.resize) return;
+  e.preventDefault();
+  const bar = e.currentTarget;
+  const key = bar.dataset.key;
+  drag = { bar, key, startX: e.clientX, origStart: state[key]?.start||0, type:'move' };
+  bar.classList.add('dragging');
+  document.addEventListener('mousemove', onDragMove);
+  document.addEventListener('mouseup', onDragEnd);
+}
+
+function onResizeDown(e) {
+  e.preventDefault(); e.stopPropagation();
+  const key = e.currentTarget.dataset.key;
+  const bar = document.getElementById(`bar-${key}`);
+  drag = { bar, key, startX: e.clientX, origDur: state[key]?.dur||5, type:'resize' };
+  bar.classList.add('dragging');
+  document.addEventListener('mousemove', onDragMove);
+  document.addEventListener('mouseup', onDragEnd);
+}
+
+function onDragMove(e) {
+  if (!drag) return;
+  const { bar, key, startX, type } = drag;
+  const dx = e.clientX - startX;
+  const dd = Math.round(dx / DAY_W);
+  if (type === 'move') {
+    const dur = state[key]?.dur || 5;
+    const ns = Math.max(0, Math.min(DAYS - dur, drag.origStart + dd));
+    state[key].start = ns;
+    bar.style.left = (ns * DAY_W) + 'px';
+    bar.querySelector('.g-bar-label').textContent = dayLabel(ns, dur);
+    updateSecBar(key.split('-')[0]);
+  } else {
+    const s = state[key]?.start || 0;
+    const nd = Math.max(1, Math.min(DAYS - s, drag.origDur + dd));
+    state[key].dur = nd;
+    bar.style.width = (nd * DAY_W) + 'px';
+    bar.querySelector('.g-bar-label').textContent = dayLabel(s, nd);
+  }
+  showTipAt(e, key);
+}
+
+function onDragEnd() {
+  if (!drag) return;
+  const key = drag.key;
+  drag.bar.classList.remove('dragging');
+  drag = null;
+  hideTip();
+  document.removeEventListener('mousemove', onDragMove);
+  document.removeEventListener('mouseup', onDragEnd);
+  // Refresh the section summary bar to match updated task positions
+  if (key) {
+    const secId = key.split('-').slice(0,-1).join('-');
+    updateSecBar(secId);
+  }
+  save();
+}
+
+function updateSecBar(secId) {
+  const sec = SECTIONS.find(s => s.id === secId);
+  if (!sec || !sec.items.length) return;
+  const starts = sec.items.map((_,i) => state[`${secId}-${i}`]?.start ?? 0);
+  const ends   = sec.items.map((_,i) => (state[`${secId}-${i}`]?.start ?? 0) + (state[`${secId}-${i}`]?.dur ?? 5));
+  const minS = Math.min(...starts);
+  const maxE = Math.max(...ends);
+  // The summary bar is the first child div of the sec-timeline element
+  const tl = document.getElementById(`stl-${secId}`);
+  if (!tl) return;
+  const bar = tl.querySelector('div');
+  if (!bar) return;
+  bar.style.left  = (minS * DAY_W) + 'px';
+  bar.style.width = ((maxE - minS) * DAY_W) + 'px';
+}
+
+function showTip(e) {
+  const key = e.currentTarget.dataset.key;
+  const s = state[key]?.start||0, d = state[key]?.dur||3;
+  const wk = Math.floor(s/5)+1, dy = (s%5)+1;
+  tooltip.textContent = `${dayLabel(s,d)}  ·  ${d} working days`;
+  tooltip.classList.add('show');
+  moveTip(e);
+}
+function showTipAt(e, key) {
+  const s = state[key]?.start||0, d = state[key]?.dur||3;
+  tooltip.textContent = `${dayLabel(s,d)}  ·  ${d} working days`;
+  tooltip.classList.add('show');
+  moveTip(e);
+}
+function hideTip() { tooltip.classList.remove('show'); }
+function moveTip(e) {
+  tooltip.style.left = (e.clientX + 14) + 'px';
+  tooltip.style.top  = (e.clientY - 32) + 'px';
+}
+document.addEventListener('mousemove', e => { if (drag) moveTip(e); });
+
+// ── NOTE POPOVER ───────────────────────────────────────────
+let activeNoteKey = null;
+let editingNoteIdx = null;
+
+function openNote(key, secId, idx, triggerEl) {
+  activeNoteKey = key;
+  const sec = SECTIONS.find(s => s.id === secId);
+  document.getElementById('notePopItem').textContent = sec.items[idx][0];
+
+  renderNotes(key);
+
+  const pop = document.getElementById('notePopover');
+  pop.classList.add('open');
+
+  // Position near the trigger button, smart-fitting to viewport
+  if (triggerEl) {
+    const rect = triggerEl.getBoundingClientRect();
+    const popW = 380, popH = 420;
+    let left = rect.right + 10;
+    let top  = rect.top;
+    // Flip left if too close to right edge
+    if (left + popW > window.innerWidth - 10) left = rect.left - popW - 10;
+    // Clamp vertically
+    if (top + popH > window.innerHeight - 10) top = window.innerHeight - popH - 10;
+    if (top < 10) top = 10;
+    pop.style.left = Math.max(10, left) + 'px';
+    pop.style.top  = top + 'px';
+    pop.style.width = '380px';
+  }
+
+  setTimeout(() => document.getElementById('notePopInput').focus(), 80);
+  makeDraggable(pop, document.getElementById('notePopHeader'));
+}
+
+function closeNote() {
+  // Save any open inline edit first
+  if (editingNoteIdx !== null) saveInlineEdit();
+  document.getElementById('notePopover').classList.remove('open');
+  activeNoteKey = null;
+  editingNoteIdx = null;
+}
+
+function renderNotes(key) {
+  const notes = state[key]?.notes || [];
+  const body = document.getElementById('notePopBody');
+  if (!notes.length) {
+    body.innerHTML = `<div class="note-pop-empty">No notes yet — add one below.</div>`;
+    return;
+  }
+  body.innerHTML = notes.map((n, i) => `
+    <div class="note-pop-entry" id="nentry-${key}-${i}" onclick="startEditNote('${key}',${i})">
+      <div class="note-pop-entry-date">${n.date}</div>
+      <div class="note-pop-entry-text" id="ntext-${key}-${i}">${esc(n.text)}</div>
+      <button class="note-pop-del" onclick="event.stopPropagation(); delNote('${key}',${i})" title="Delete">×</button>
+    </div>
+  `).join('');
+}
+
+function startEditNote(key, idx) {
+  if (editingNoteIdx !== null && editingNoteIdx !== idx) saveInlineEdit();
+  editingNoteIdx = idx;
+  const note = state[key].notes[idx];
+  const entry = document.getElementById(`nentry-${key}-${idx}`);
+  if (!entry || entry.classList.contains('editing')) return;
+  entry.classList.add('editing');
+  entry.innerHTML = `
+    <textarea class="note-pop-entry-edit" id="nedit-${key}-${idx}"
+      onblur="saveInlineEdit()"
+      onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){saveInlineEdit();}"
+    >${note.text}</textarea>
+  `;
+  const ta = document.getElementById(`nedit-${key}-${idx}`);
+  if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+}
+
+function saveInlineEdit() {
+  if (editingNoteIdx === null || !activeNoteKey) return;
+  const ta = document.getElementById(`nedit-${activeNoteKey}-${editingNoteIdx}`);
+  if (!ta) { editingNoteIdx = null; return; }
+  const newText = ta.value.trim();
+  if (newText) {
+    state[activeNoteKey].notes[editingNoteIdx].text = newText;
+    state[activeNoteKey].notes[editingNoteIdx].date =
+      new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) + ' (edited)';
+    save();
+  }
+  editingNoteIdx = null;
+  renderNotes(activeNoteKey);
+}
+
+function submitNote() {
+  const input = document.getElementById('notePopInput');
+  const text = input.value.trim();
+  if (!text || !activeNoteKey) return;
+  state[activeNoteKey] = state[activeNoteKey] || {};
+  state[activeNoteKey].notes = state[activeNoteKey].notes || [];
+  state[activeNoteKey].notes.push({
+    text,
+    date: new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
+  });
+  input.value = '';
+  renderNotes(activeNoteKey);
+  const btn = document.getElementById(`nbtn-${activeNoteKey}`);
+  if (btn) { btn.classList.add('has-note'); btn.textContent = '💬' + state[activeNoteKey].notes.length; }
+  save();
+  // Scroll to bottom of notes
+  const body = document.getElementById('notePopBody');
+  if (body) body.scrollTop = body.scrollHeight;
+}
+
+function delNote(key, idx) {
+  editingNoteIdx = null;
+  state[key].notes.splice(idx, 1);
+  renderNotes(key);
+  if (!state[key].notes.length) {
+    const btn = document.getElementById(`nbtn-${key}`);
+    if (btn) { btn.classList.remove('has-note'); btn.textContent = '💬'; }
+  } else {
+    const btn = document.getElementById(`nbtn-${key}`);
+    if (btn) btn.textContent = '💬' + state[key].notes.length;
+  }
+  save();
+}
+
+document.getElementById('notePopInput').addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') submitNote();
+});
+
+// ── DRAG TO REPOSITION ─────────────────────────────────────
+function makeDraggable(el, handle) {
+  let ox = 0, oy = 0, sx = 0, sy = 0;
+  handle.onmousedown = function(e) {
+    e.preventDefault();
+    sx = e.clientX; sy = e.clientY;
+    ox = el.offsetLeft; oy = el.offsetTop;
+    document.onmousemove = function(e) {
+      const nx = ox + e.clientX - sx;
+      const ny = oy + e.clientY - sy;
+      el.style.left = Math.max(0, Math.min(window.innerWidth - el.offsetWidth, nx)) + 'px';
+      el.style.top  = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, ny)) + 'px';
+    };
+    document.onmouseup = function() {
+      document.onmousemove = null;
+      document.onmouseup = null;
+    };
+  };
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── UTILITIES ─────────────────────────────────────────────
+function resetBars() {
+  if (!confirm('Reset all bar positions to defaults?')) return;
+  SECTIONS.forEach(sec => {
+    sec.items.forEach((_,i) => {
+      const key = `${sec.id}-${i}`;
+      const s = (sec.wkStart-1)*5;
+      const d = Math.max(2, Math.floor(sec.wkDur*5*0.7));
+      const off = Math.floor(i*(sec.wkDur*5)/sec.items.length);
+      state[key] = { ...state[key], start: Math.min(44,s+off), dur: Math.min(d,45-s-off) };
+    });
+  });
+  buildBody(); save();
+}
+
+function exportJSON() {
+  // Export both state (bar positions, statuses, notes etc.)
+  // AND the SECTIONS structure (titles, items, order, custom sections)
+  const payload = {
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    sections: SECTIONS.map(sec => ({
+      id:      sec.id,
+      icon:    sec.icon,
+      color:   sec.color,
+      title:   sec.title,
+      wkStart: sec.wkStart,
+      wkDur:   sec.wkDur,
+      isBiz:   sec.isBiz || false,
+      items:   sec.items.map((item, i) => {
+        const key = `${sec.id}-${i}`;
+        const s = state[key] || {};
+        return {
+          text:       item[0],
+          tag:        item[1],
+          status:     s.status     || 'draft',
+          crossed:    s.crossed    || false,
+          done:       s.done       || false,
+          start:      s.start      ?? 0,
+          dur:        s.dur        ?? 5,
+          annotation: s.annotation || '',
+          notes:      s.notes      || [],
+        };
+      })
+    })),
+    sectionMeta: {}
+  };
+
+  // Also include section-level state (collapsed, crossed)
+  SECTIONS.forEach(sec => {
+    payload.sectionMeta[sec.id] = {
+      collapsed: state[sec.id]?.collapsed || false,
+      crossed:   state[sec.id]?.crossed   || false,
+    };
+  });
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'vfs_onboarding_plan.json';
+  a.click();
+}
+
+// ── APPLY JSON PAYLOAD ────────────────────────────────────
+function applyJSONPayload(payload) {
+  if (!payload || payload.version !== 2 || !Array.isArray(payload.sections)) return false;
+  SECTIONS.length = 0;
+  payload.sections.forEach(sec => {
+    SECTIONS.push({
+      id: sec.id, icon: sec.icon, color: sec.color,
+      title: sec.title, wkStart: sec.wkStart, wkDur: sec.wkDur,
+      isBiz: sec.isBiz || false,
+      annotation: '',
+      items: sec.items.map(item => [item.text, item.tag])
+    });
+    const secMeta = payload.sectionMeta && payload.sectionMeta[sec.id];
+    state[sec.id] = {
+      collapsed: secMeta?.collapsed || false,
+      crossed: secMeta?.crossed || false,
+      annotation: ''
+    };
+    sec.items.forEach((item, i) => {
+      state[`${sec.id}-${i}`] = {
+        done: item.done || false,
+        status: item.status || 'draft',
+        crossed: item.crossed || false,
+        start: item.start ?? 0,
+        dur: item.dur ?? 5,
+        annotation: item.annotation || '',
+        notes: item.notes || []
+      };
+    });
+  });
+  return true;
+}
+
+// ── INIT ──────────────────────────────────────────────────
+async function init() {
+  // If localStorage has data for this version, use it (preserves local edits)
+  const savedVersion = localStorage.getItem('vfs_data_version');
+  const hasSaved = savedVersion === DATA_VERSION && localStorage.getItem('vfs_onboarding_plan');
+
+  if (!hasSaved) {
+    // No local data — try to seed from vfs_onboarding_plan.json in the same origin
+    try {
+      const res = await fetch('vfs_onboarding_plan.json');
+      if (res.ok) {
+        const payload = await res.json();
+        if (applyJSONPayload(payload)) {
+          localStorage.setItem('vfs_data_version', DATA_VERSION);
+          localStorage.setItem('vfs_onboarding_plan', JSON.stringify(state));
+          const secSnapshot = SECTIONS.map(sec => ({
+            id: sec.id, icon: sec.icon, color: sec.color,
+            title: sec.title, wkStart: sec.wkStart, wkDur: sec.wkDur,
+            isBiz: sec.isBiz || false, items: sec.items
+          }));
+          localStorage.setItem('vfs_onboarding_sections', JSON.stringify(secSnapshot));
+          buildHeader(); buildBody(); updateProgress();
+          return;
+        }
+      }
+    } catch(e) { /* fall through to defaults */ }
+  }
+
+  initState();
+  SECTIONS.forEach(sec => {
+    if (sec.annotation && !state[sec.id]?.annotation) {
+      state[sec.id] = state[sec.id] || {};
+      state[sec.id].annotation = sec.annotation;
+    }
+  });
+  buildHeader(); buildBody(); updateProgress();
+}
+init();
+</script>
+</body>
+</html>

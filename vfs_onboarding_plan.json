@@ -1,0 +1,989 @@
+{
+  "version": 2,
+  "exportedAt": "2026-03-20T12:28:24.000Z",
+  "sections": [
+    {
+      "id": "portfolio",
+      "icon": "",
+      "color": "#1A3A5C",
+      "title": "Product Portfolio",
+      "wkStart": 1,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand the full portfolio of products and services — what exists, how it is categorised and structured",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 3,
+          "dur": 7,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand which components are built internally vs. outsourced vs. third-party, at solution and component level",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how outsourced product management works — how business needs translate into solutions",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand the map of products and services used specifically by UKVI and Ireland vs. the full portfolio",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand the age and lifecycle stage of each product — mature, ageing, or candidate for modernisation",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand the current technical team composition and capability — skills available and gaps",
+          "tag": "People",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "icon": "",
+      "color": "#E86020",
+      "title": "Business Onboarding",
+      "wkStart": 1,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Visit VAC in London",
+          "tag": "Access",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Endorse the onboarding plan with Kingsley",
+          "tag": "People",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Meet main client counterparts at UKVI and Ireland",
+          "tag": "People",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 15,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand ongoing client technology initiatives — their status and VFS commitments",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand current client pain points",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 10,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand the strategy for future client contract renewals and associated technology commitments",
+          "tag": "Commercial",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 10,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Meet key VFS internal stakeholders and collect pain points per stakeholder",
+          "tag": "People",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 3,
+          "dur": 17,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "clientrel",
+      "icon": "",
+      "color": "#2C5F8A",
+      "title": "Client Relationships",
+      "wkStart": 1,
+      "wkDur": 3,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand contractual structure with UKVI and Ireland — scope, SLAs, OLAs, turnaround times, and force majeure clauses",
+          "tag": "Commercial",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how contracts and agreements are structured with technology vendors and suppliers on VFS behalf",
+          "tag": "Commercial",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how the vendor relationship is governed — escalation paths and review cycles",
+          "tag": "Commercial",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand what technology commitments have already been made to UKVI and Ireland, the history of delivery performance against those commitments, what went well, what failed, and what is still outstanding",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how change requests are managed — from client request to approved scope change — and how frequently changes have been made, how fast they were delivered, and what the outcomes were",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how new technology-led business cases and opportunities are developed and approved internally",
+          "tag": "Commercial",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "cicd",
+      "icon": "",
+      "color": "#1A4E6B",
+      "title": "CI/CD & Engineering Practices",
+      "wkStart": 3,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand the full CI/CD pipeline per application",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand deployment frequency and how multi-tenant deployments are handled",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand the testing approach — TDD, separate QA team, or a mix",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "icon": "",
+      "color": "#3D1A6B",
+      "title": "AI Adoption",
+      "wkStart": 4,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand how AI is integrated into application development — tooling, code generation, automated testing, PR review",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand which AI models and platforms are in use and how they are governed",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how AI is embedded within products — automated decisions, document processing, biometrics",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Assess whether AI adoption is being fully leveraged relative to what is possible today",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "icon": "",
+      "color": "#1E5070",
+      "title": "Observability & Automated Operations",
+      "wkStart": 4,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand centralised logging, monitoring, and alerting setup and tooling",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand automated operational capabilities — self-healing and auto-scaling",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "teams",
+      "icon": "",
+      "color": "#2D6A4F",
+      "title": "Product Teams & Operating Model",
+      "wkStart": 1,
+      "wkDur": 4,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand how product teams are structured — around products, clients, or codebases",
+          "tag": "People",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand size and composition of teams per product — PMs, developers, QA, and other roles",
+          "tag": "People",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand product strategy — how it is defined, who owns it, and how it connects to client commitments",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how features and enhancements are requested, prioritised, and delivered",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how client and applicant feedback feeds into defect and enhancement work",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand the framework used to manage product teams — SAFe, Scrum, Shape Up, etc.",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand the current backlog — what is on it, why items are deprioritised, and what is blocked",
+          "tag": "Access",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand the product roadmap — how it is built, maintained, and communicated to clients",
+          "tag": "Access",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how AI is being used by product managers — what tools are in use and what benefits are seen compared to pre-AI product management",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 5,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "icon": "",
+      "color": "#0D5A94",
+      "title": "Architecture & Technical Design",
+      "wkStart": 1,
+      "wkDur": 3,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand the architectural style of each product — monolith, microservices, modular monolith, or hybrid",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Read and understand existing solution architecture documentation and low-level design; gain access to an AI tool connected to the codebase for self-serve architecture queries",
+          "tag": "Access",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "tenancy",
+      "icon": "",
+      "color": "#0F7A8C",
+      "title": "Tenancy Model & Hosting",
+      "wkStart": 2,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand what is shared across clients and what is isolated — data, infrastructure, application layers",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how multi-tenancy is implemented technically across the portfolio",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how hosting constraints are solved — on-premise client mandates and compliance with local data privacy regulations",
+          "tag": "Risk",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how deployments are handled across tenants",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "icon": "",
+      "color": "#1A4B7C",
+      "title": "Integration & Data Flow",
+      "wkStart": 2,
+      "wkDur": 3,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Read and understand all integrations built for UKVI and Ireland — data flows, integration points, data exchanged, and how integration failures and issues are managed",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand end-to-end data flow per application — what is captured, how it is stored at rest and in transit",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how data residency requirements are implemented within the architecture",
+          "tag": "Risk",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand data retention and deletion mechanisms — how they are implemented technically",
+          "tag": "Risk",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "icon": "",
+      "color": "#1A6B6B",
+      "title": "Reporting & Analytics",
+      "wkStart": 3,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand the reporting architecture — what data is stored for online and on-site workflows and what is not",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand ETL processes, tooling, and how data feeds into business reporting",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how data is used operationally — what a VAC manager needs to monitor performance, what a client needs to monitor applicant workflow health",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Gain access to the data platform and reporting tools for direct analysis",
+          "tag": "Access",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how AI is being used to support data analysis and reporting",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "revenue",
+      "icon": "",
+      "color": "#6B4A1A",
+      "title": "Revenue",
+      "wkStart": 2,
+      "wkDur": 1,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand the overall revenue picture — how technology solutions contribute to revenue and any known growth or optimisation opportunities",
+          "tag": "Commercial",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how the rise of electronic visas is affecting the UKVI and Ireland business — current plans and revenue impact",
+          "tag": "Commercial",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "incidents",
+      "icon": "",
+      "color": "#5C3D1A",
+      "title": "Defect & Incident Management",
+      "wkStart": 3,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand incident categorisation — P1, P2, etc., what each level contains, response obligations, and the current backlog per level specifically for UKVI and Ireland",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how incidents are managed and resolved per product and per client",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how defects are tracked, prioritised, and linked back to contractual obligations",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "techdebt",
+      "icon": "",
+      "color": "#3A3A1A",
+      "title": "Technical Debt & Modernisation",
+      "wkStart": 4,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand known architectural pain points, technical constraints, and the lifecycle stage of each product across the portfolio",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand modernisation plans — what is being considered, what is blocked, and the reasons why",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "costmodel",
+      "icon": "",
+      "color": "#8A5C1A",
+      "title": "Cost Model",
+      "wkStart": 2,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand the technology cost model — how costs are structured per client (UKVI, Ireland), per product, and for any shared infrastructure",
+          "tag": "Commercial",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 15,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how AI integration has affected cost structures across business and technology processes",
+          "tag": "Commercial",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 10,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "isms",
+      "icon": "",
+      "color": "#6B1A1A",
+      "title": "Information Security Management System",
+      "wkStart": 3,
+      "wkDur": 3,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Understand which certifications are held, their scope, and which legal entities they cover — ISO 27001, SOC 1, SOC 2, etc.",
+          "tag": "Risk",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand how the following ISO 27001:2022 Annex A controls are implemented and how evidence is shared: identity management, access control, cryptography, logging and monitoring, secure development lifecycle, secure coding, change management, supplier and outsourced development security, cloud service security, threat intelligence, and ICT readiness for business continuity and disaster recovery",
+          "tag": "Risk",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 10,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Understand the VFS data breach history — what happened, what was the impact, and what changed as a result",
+          "tag": "Risk",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 10,
+          "dur": 10,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "yearplan",
+      "icon": "",
+      "color": "#2D4A1A",
+      "title": "Year 1 Plan",
+      "wkStart": 4,
+      "wkDur": 2,
+      "isBiz": false,
+      "items": [
+        {
+          "text": "Draft Year 1 objectives for the role",
+          "tag": "Question",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 20,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        },
+        {
+          "text": "Review and approve with relevant stakeholders",
+          "tag": "People",
+          "status": "draft",
+          "crossed": false,
+          "done": false,
+          "start": 20,
+          "dur": 5,
+          "annotation": "",
+          "notes": []
+        }
+      ]
+    }
+  ],
+  "sectionMeta": {
+    "portfolio": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "onboarding": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "clientrel": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "cicd": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "ai": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "observability": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "teams": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "architecture": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "tenancy": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "integration": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "reporting": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "revenue": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "incidents": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "techdebt": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "costmodel": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "isms": {
+      "collapsed": true,
+      "crossed": false
+    },
+    "yearplan": {
+      "collapsed": true,
+      "crossed": false
+    }
+  }
+}
