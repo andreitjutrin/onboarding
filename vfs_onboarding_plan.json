@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-03-20T12:28:24.000Z",
+  "exportedAt": "2026-03-20T14:51:19.355Z",
   "sections": [
     {
       "id": "portfolio",
@@ -919,71 +919,88 @@
   "sectionMeta": {
     "portfolio": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand VFS product portfolio, how it is structured and how products are built and managed."
     },
     "onboarding": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Establish presence, relationships, and context."
     },
     "clientrel": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand the technology-focused contractual and operational relationship with UKVI and Ireland."
     },
     "cicd": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand how software is built, tested, and released."
     },
     "ai": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand the current state of AI usage across the business and in products."
     },
     "observability": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand how the organisation monitors systems, detects issues, and self-heals."
     },
     "teams": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand how product work is organised, how decisions are made, and how delivery works."
     },
     "architecture": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand how applications are built."
     },
     "tenancy": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand what is shared across clients, what is isolated, and how hosting constraints are handled."
     },
     "integration": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand all integrations built for government clients and how data moves across the system."
     },
     "reporting": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand the reporting architecture, what data is available, and how it is used operationally."
     },
     "revenue": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand the revenue picture at a high level. Will expand later."
     },
     "incidents": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand how defects and incidents are tracked, prioritised, and resolved."
     },
     "techdebt": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand the technical constraints and what modernisation plans exist."
     },
     "costmodel": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand how technology is priced and charged — per client, per product, and across shared infrastructure."
     },
     "isms": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Understand the security posture, certifications, key controls, and historical risk context."
     },
     "yearplan": {
       "collapsed": true,
-      "crossed": false
+      "crossed": false,
+      "annotation": "Define and align on what success looks like in the first year."
     }
   }
 }

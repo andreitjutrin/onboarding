@@ -1534,7 +1534,7 @@ const WORK_DAYS = ['M','T','W','T','F'];
 // ── STATE ─────────────────────────────────────────────────
 let state = {};
 
-const DATA_VERSION = '2026-03-v4'; // bump this to force a clean reset
+const DATA_VERSION = '2026-03-v5'; // bump this to force a clean reset
 
 function initState() {
   // If version changed, clear all saved state so new content loads fresh
@@ -2711,11 +2711,12 @@ function exportJSON() {
     sectionMeta: {}
   };
 
-  // Also include section-level state (collapsed, crossed)
+  // Also include section-level state (collapsed, crossed, annotation)
   SECTIONS.forEach(sec => {
     payload.sectionMeta[sec.id] = {
-      collapsed: state[sec.id]?.collapsed || false,
-      crossed:   state[sec.id]?.crossed   || false,
+      collapsed:  state[sec.id]?.collapsed  || false,
+      crossed:    state[sec.id]?.crossed    || false,
+      annotation: state[sec.id]?.annotation || '',
     };
   });
 
@@ -2741,18 +2742,18 @@ function applyJSONPayload(payload) {
     const secMeta = payload.sectionMeta && payload.sectionMeta[sec.id];
     state[sec.id] = {
       collapsed: secMeta?.collapsed || false,
-      crossed: secMeta?.crossed || false,
-      annotation: ''
+      crossed:   secMeta?.crossed   || false,
+      annotation: secMeta?.annotation || ''
     };
     sec.items.forEach((item, i) => {
       state[`${sec.id}-${i}`] = {
-        done: item.done || false,
-        status: item.status || 'draft',
-        crossed: item.crossed || false,
-        start: item.start ?? 0,
-        dur: item.dur ?? 5,
+        done:       item.done       || false,
+        status:     item.status     || 'draft',
+        crossed:    item.crossed    || false,
+        start:      item.start      ?? 0,
+        dur:        item.dur        ?? 5,
         annotation: item.annotation || '',
-        notes: item.notes || []
+        notes:      item.notes      || []
       };
     });
   });
@@ -2761,12 +2762,10 @@ function applyJSONPayload(payload) {
 
 // ── INIT ──────────────────────────────────────────────────
 async function init() {
-  // If localStorage has data for this version, use it (preserves local edits)
   const savedVersion = localStorage.getItem('vfs_data_version');
   const hasSaved = savedVersion === DATA_VERSION && localStorage.getItem('vfs_onboarding_plan');
 
   if (!hasSaved) {
-    // No local data — try to seed from vfs_onboarding_plan.json in the same origin
     try {
       const res = await fetch('vfs_onboarding_plan.json');
       if (res.ok) {
