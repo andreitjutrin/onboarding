@@ -2760,8 +2760,42 @@ function applyJSONPayload(payload) {
   return true;
 }
 
+// ── VIEW MODE ─────────────────────────────────────────────
+const VIEW_MODE = new URLSearchParams(window.location.search).has('view');
+
+function lockEditing() {
+  // Disable all interactive controls — bars, buttons, inputs, double-click edits
+  document.addEventListener('mousedown',  e => { if (e.target.closest('.g-bar,.g-bar-resize,.drag-handle,.item-note-btn,.item-cross-btn,.sec-cross-btn,.add-item-btn,.add-section-btn')) e.stopImmediatePropagation(); }, true);
+  document.addEventListener('dblclick',   e => e.stopImmediatePropagation(), true);
+  document.addEventListener('click',      e => { if (e.target.closest('.item-note-btn,.item-cross-btn,.sec-cross-btn,.add-item-btn,.add-section-btn')) e.stopImmediatePropagation(); }, true);
+  // Hide export button and any edit-only toolbar items
+  document.querySelectorAll('button').forEach(b => {
+    if (/export|add|reset/i.test(b.textContent)) b.style.display = 'none';
+  });
+}
+
 // ── INIT ──────────────────────────────────────────────────
 async function init() {
+  if (VIEW_MODE) {
+    // View mode: always fetch fresh from JSON, never touch localStorage
+    try {
+      const res = await fetch('vfs_onboarding_plan.json?t=' + Date.now());
+      if (res.ok) {
+        const payload = await res.json();
+        if (applyJSONPayload(payload)) {
+          buildHeader(); buildBody(); updateProgress();
+          lockEditing();
+          return;
+        }
+      }
+    } catch(e) { /* fall through to defaults */ }
+    initState();
+    buildHeader(); buildBody(); updateProgress();
+    lockEditing();
+    return;
+  }
+
+  // Edit mode (default): seed from JSON on first visit, then use localStorage
   const savedVersion = localStorage.getItem('vfs_data_version');
   const hasSaved = savedVersion === DATA_VERSION && localStorage.getItem('vfs_onboarding_plan');
 
