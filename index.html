@@ -1249,6 +1249,70 @@ body {
   transition: opacity 0.2s, transform 0.2s;
 }
 .save-toast.show { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  :root {
+    --row-h:   72px;
+    --label-w: 140px;
+    --day-w:   32px;
+  }
+
+  body { font-size: 11px; }
+
+  /* Header — compact single row */
+  .app-header {
+    height: auto;
+    min-height: 56px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .header-brand {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .vfs-logo { width: 36px; height: 36px; font-size: 12px; }
+  .header-title { font-size: 16px; }
+  .header-sub   { font-size: 11px; }
+
+  /* Hide meta counts and collapse/expand/export buttons on mobile */
+  .header-meta { display: none; }
+  .header-progress { margin-left: 0; gap: 8px; }
+  .prog-track { width: 100px; }
+  .prog-pct   { font-size: 16px; }
+  /* Hide toolbar buttons */
+  .header-progress > div:last-child { display: none; }
+
+  /* Gantt outer — enable momentum scroll on iOS */
+  .gantt-outer {
+    padding: 12px 0 40px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Section rows */
+  .sec-name  { font-size: 17px; }
+  .sec-count { font-size: 11px; }
+
+  /* Item rows */
+  .item-label { padding: 0 8px 0 12px; gap: 6px; }
+  .item-text  { font-size: 13px; -webkit-line-clamp: 3; }
+  .item-check { width: 20px; height: 20px; font-size: 11px; }
+
+  /* Week header text */
+  .gh-week { font-size: 11px; letter-spacing: 0; }
+  .gh-day  { font-size: 11px; }
+  .gh-label span { font-size: 10px; }
+
+  /* Note popover — full width on mobile */
+  .note-popover {
+    width: calc(100vw - 24px);
+    left: 12px !important;
+    right: 12px;
+    max-height: 70vh;
+  }
+}
 </style>
 </head>
 <body>
@@ -1528,7 +1592,7 @@ const TAG_COLORS = {
 };
 
 const DAYS = 45;   // 9 weeks × 5 working days
-let DAY_W = 46;    // mutable — matches --day-w CSS variable
+let DAY_W = window.innerWidth <= 768 ? 32 : 46;  // matches --day-w CSS variable
 const WORK_DAYS = ['M','T','W','T','F'];
 
 // ── STATE ─────────────────────────────────────────────────
