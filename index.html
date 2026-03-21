@@ -1926,7 +1926,7 @@ function buildBody() {
       row.className = `item-row${isCrossedItem?' crossed':''}`;
       row.id = `row-${key}`;
       row.innerHTML = `
-        <div class="item-label" onclick="showMobileSheet('${text.replace(/'/g,"\\'")}','${sec.title.replace(/'/g,"\\'")}')">
+        <div class="item-label" data-sheet-text="${text.replace(/"/g,'&quot;')}" data-sheet-sec="${sec.title.replace(/"/g,'&quot;')}">
           <div class="drag-handle" data-drag-item="${key}" title="Drag to reorder"><span></span></div>
           <div class="item-dot" style="background:${tagColor}"></div>
           <span class="item-text" data-itemkey="${key}" title="Double-click to edit">${text}</span>
@@ -2971,15 +2971,17 @@ async function init() {
 }
 init();
 
-function showMobileSheet(text, secName) {
-  if (window.innerWidth > 768) return;
-  document.getElementById('mobileSheetSec').textContent = secName;
-  document.getElementById('mobileSheetText').textContent = text;
-  document.getElementById('mobileSheet').classList.add('open');
-}
 function closeMobileSheet() {
   document.getElementById('mobileSheet').classList.remove('open');
 }
+document.addEventListener('click', function(e) {
+  if (window.innerWidth > 768) return;
+  const label = e.target.closest('.item-label[data-sheet-text]');
+  if (!label) return;
+  document.getElementById('mobileSheetSec').textContent = label.dataset.sheetSec;
+  document.getElementById('mobileSheetText').textContent = label.dataset.sheetText;
+  document.getElementById('mobileSheet').classList.add('open');
+});
 </script>
 </body>
 </html>
