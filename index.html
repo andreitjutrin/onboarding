@@ -1330,6 +1330,55 @@ body {
     right: 12px;
     max-height: 70vh;
   }
+
+  /* Mobile task detail bottom sheet */
+  #mobileSheet {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3,27,48,0.55);
+    z-index: 300;
+    align-items: flex-end;
+    touch-action: none;
+  }
+  #mobileSheet.open { display: flex; }
+  #mobileSheetCard {
+    background: #fff;
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+    padding: 20px 20px 32px;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  #mobileSheetSec {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+  #mobileSheetText {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  #mobileSheetClose {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border-dark);
+    border-radius: 4px;
+    color: var(--text);
+    cursor: pointer;
+    width: 100%;
+  }
 }
 </style>
 </head>
@@ -1407,6 +1456,15 @@ body {
     </div>
     <!-- Body -->
     <div id="ganttBody"></div>
+  </div>
+</div>
+
+<!-- MOBILE TASK DETAIL SHEET -->
+<div id="mobileSheet" onclick="closeMobileSheet()">
+  <div id="mobileSheetCard" onclick="event.stopPropagation()">
+    <div id="mobileSheetSec"></div>
+    <div id="mobileSheetText"></div>
+    <button id="mobileSheetClose" onclick="closeMobileSheet()">✕  Close</button>
   </div>
 </div>
 
@@ -1868,7 +1926,7 @@ function buildBody() {
       row.className = `item-row${isCrossedItem?' crossed':''}`;
       row.id = `row-${key}`;
       row.innerHTML = `
-        <div class="item-label">
+        <div class="item-label" onclick="showMobileSheet('${text.replace(/'/g,"\\'")}','${sec.name.replace(/'/g,"\\'")}')">
           <div class="drag-handle" data-drag-item="${key}" title="Drag to reorder"><span></span></div>
           <div class="item-dot" style="background:${tagColor}"></div>
           <span class="item-text" data-itemkey="${key}" title="Double-click to edit">${text}</span>
@@ -2912,6 +2970,16 @@ async function init() {
   buildHeader(); buildBody(); updateProgress();
 }
 init();
+
+function showMobileSheet(text, secName) {
+  if (window.innerWidth > 768) return;
+  document.getElementById('mobileSheetSec').textContent = secName;
+  document.getElementById('mobileSheetText').textContent = text;
+  document.getElementById('mobileSheet').classList.add('open');
+}
+function closeMobileSheet() {
+  document.getElementById('mobileSheet').classList.remove('open');
+}
 </script>
 </body>
 </html>
