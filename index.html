@@ -1926,7 +1926,7 @@ function buildBody() {
       row.className = `item-row${isCrossedItem?' crossed':''}`;
       row.id = `row-${key}`;
       row.innerHTML = `
-        <div class="item-label" onclick="showMobileSheet('${text.replace(/'/g,"\\'")}','${sec.name.replace(/'/g,"\\'")}')">
+        <div class="item-label" onclick="showMobileSheet('${text.replace(/'/g,"\\'")}','${sec.title.replace(/'/g,"\\'")}')">
           <div class="drag-handle" data-drag-item="${key}" title="Drag to reorder"><span></span></div>
           <div class="item-dot" style="background:${tagColor}"></div>
           <span class="item-text" data-itemkey="${key}" title="Double-click to edit">${text}</span>
