@@ -1264,6 +1264,9 @@ body {
   html, body {
     touch-action: pan-x pan-y;
   }
+  /* Fix body height for mobile browsers where 100vh > visible viewport */
+  html { height: 100%; }
+  body { height: 100%; min-height: -webkit-fill-available; overflow: hidden; }
 
   /* Header — compact single row */
   .app-header {
@@ -1297,15 +1300,17 @@ body {
     touch-action: pan-x pan-y;
   }
 
+  /* Gantt head: allow both pan directions so vertical scroll can start here */
   .gantt-head {
-    touch-action: pan-x;
+    touch-action: pan-x pan-y;
   }
 
   /* Section rows */
   .sec-name  { font-size: 17px; }
   .sec-count { font-size: 11px; }
 
-  /* Item rows */
+  /* Item rows — hide note button to give task text more room */
+  .item-note-btn { display: none; }
   .item-label { padding: 0 8px 0 12px; gap: 6px; }
   .item-text  { font-size: 13px; -webkit-line-clamp: 3; }
   .item-check { width: 20px; height: 20px; font-size: 11px; }
