@@ -1290,8 +1290,8 @@ body {
   .header-progress { margin-left: 0; gap: 8px; }
   .prog-track { width: 100px; }
   .prog-pct   { font-size: 16px; }
-  /* Hide toolbar buttons */
-  .header-progress > div:last-child { display: none; }
+  /* Hide toolbar buttons — !important overrides inline style="display:flex" */
+  .header-progress > div:last-child { display: none !important; }
 
   /* Gantt outer — enable momentum scroll on iOS */
   .gantt-outer {
@@ -1309,8 +1309,11 @@ body {
   .sec-name  { font-size: 17px; }
   .sec-count { font-size: 11px; }
 
-  /* Item rows — hide note button to give task text more room */
-  .item-note-btn { display: none; }
+  /* Item rows — hide edit-only controls so item-text gets full label width */
+  .drag-handle    { display: none; }
+  .item-status    { display: none; }
+  .item-cross-btn { display: none; }
+  .item-note-btn  { display: none; }
   .item-label { padding: 0 8px 0 12px; gap: 6px; }
   .item-text  { font-size: 13px; -webkit-line-clamp: 3; }
   .item-check { width: 20px; height: 20px; font-size: 11px; }
