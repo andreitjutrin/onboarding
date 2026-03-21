@@ -54,6 +54,24 @@ When user says "push new JSON" or "update the site":
 - `DATA_VERSION` constant in HTML controls cache busting — bump to force fresh JSON load
 - HTML modified to `fetch('vfs_onboarding_plan.json')` on first load (seeds from JSON; localStorage takes precedence on return visits)
 - Export button downloads `vfs_onboarding_plan.json`
+- Section objects always use `sec.title` (not `sec.name`) — confusing these will crash item rendering
+
+## Mobile interface — bottom sheet
+
+Tapping any task label on mobile (≤768px) slides up a detail sheet with the full task name and section.
+
+**How it works:**
+- Each `.item-label` div has `data-sheet-text` and `data-sheet-sec` HTML attributes (HTML-entity-encoded with `replace(/"/g,'&quot;')`)
+- A single delegated `document.addEventListener('click', ...)` handles all taps — reads `label.dataset.sheetText` / `label.dataset.sheetSec` and opens the sheet
+- Sheet element: `#mobileSheet` (backdrop) > `#mobileSheetCard` > `#mobileSheetSec`, `#mobileSheetText`, `#mobileSheetClose`
+- CSS lives inside `@media (max-width: 768px)` — sheet is invisible on desktop
+- JS guard `if (window.innerWidth > 768) return;` in the click handler — sheet never opens on desktop
+
+**Critical rules when editing item row HTML template (`row.innerHTML = ...`):**
+1. Never use `onclick="showMobileSheet('${text}', ...)"` style inline handlers for task text — any `"` in the text will corrupt the attribute and break all row rendering silently
+2. Always use `data-` attributes + event delegation for passing arbitrary text into event handlers
+3. The `.item-label` div must keep its `data-sheet-text` and `data-sheet-sec` attributes — removing them breaks the mobile sheet
+4. `sec.title` is the correct property for section name — `sec.name` is undefined and will throw on `.replace()`, crashing the entire `sec.items.forEach` loop and leaving all sections empty
 
 ## Key people
 
