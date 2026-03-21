@@ -1260,6 +1260,11 @@ body {
 
   body { font-size: 11px; }
 
+  /* Prevent pinch-to-zoom breaking the fixed-height flex layout */
+  html, body {
+    touch-action: pan-x pan-y;
+  }
+
   /* Header — compact single row */
   .app-header {
     height: auto;
@@ -1289,6 +1294,11 @@ body {
   .gantt-outer {
     padding: 12px 0 40px;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+
+  .gantt-head {
+    touch-action: pan-x;
   }
 
   /* Section rows */
